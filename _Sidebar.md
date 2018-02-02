@@ -8,5 +8,5 @@
   * [Introduction](README-EN)
   * [Advanced Integration](ADVANCED-USAGE_EN)
   * [Postback API Guide](POSTBACK-EN)
-  * [Custom Targeting](CUSTOM_TARGETING-EN)
-  * [Lock Screen Service Notification](LOCKSCREEN-SERVICE-NOTIFICATION-EN)
+  * [Custom Targeting](CUSTOM_TARGETING_EN)
+  * [Lock Screen Service Notification](LOCKSCREEN-SERVICE-NOTIFICATION_EN)
