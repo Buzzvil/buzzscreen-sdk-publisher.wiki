@@ -76,7 +76,7 @@ ex) `BaseLockerActivity`를 상속받은 클래스 이름이 `CustomLockerActivi
     </application>
 </manifest>
 ```
-## 3. [새 연동가이드](../README.md) 읽고 문제가 없는지 확인 바랍니다.
+## 3. [새 연동가이드](https://github.com/Buzzvil/buzzscreen-sdk-publisher/wiki) 읽고 문제가 없는지 확인 바랍니다.
 
 마이그레이션 작업이 문제있거나 궁금한점이 있으면 언제든지 문의주시기 바랍니다. 빠르게 대응하도록 하겠습니다. 감사합니다.
 
