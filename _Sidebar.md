@@ -5,7 +5,7 @@
   * [Custom Targeting](CUSTOM_TARGETING)
   * [잠금화면 서비스 노티피케이션](LOCKSCREEN-SERVICE-NOTIFICATION)
 * English Guide
-  * [Introduction](README-EN)
+  * [Introduction](README_EN)
   * [Advanced Integration](ADVANCED-USAGE_EN)
   * [Postback API Guide](POSTBACK-EN)
   * [Custom Targeting](CUSTOM_TARGETING_EN)
