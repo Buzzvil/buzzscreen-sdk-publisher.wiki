@@ -1,5 +1,5 @@
 # BuzzScreen SDK Advanced Integration
-*Please make sure to read [BuzzScreen SDK for Android](https://github.com/Buzzvil/buzzscreen-sdk-publisher/blob/master/README_EN.md) first.*
+*Please make sure to read [BuzzScreen SDK for Android](README_EN) first.*
 - [Lock screen customization](#lock-screen-customization): Customized lock screen slider UI, clock UI, and additional lock screen widgets.
 - [Process separation](#process-separation): Separating the lock screen process from main process in order to increase memory  efficiency.
 
