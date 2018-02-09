@@ -76,3 +76,12 @@ Please request for AES key and IV value to your account manager.
 sgfHOC5Z66tLmlokmQEaXY39u+64gMWhLnxQAZ9ivYsTvF1isjVfaRx2BNhOADwPR6KB55/7F7iXBm5FKU8mHmHnlR3wSomVAlcjtx77KluoYoXi/jRCvaFLGIo7vcK1GVHxS557u/XTo53/AzdPZpk/aXkvFZvWPgS+GWj1TWle0mBJ0xOgfmb8LwMfi4rvfayTph3bZeryLuphorBzMoIhf+kQLyjfIyouWVoCh6UICeRBgzTS9SlgdUA6M1PVlCsQch0zKVeTJZEFEn8478QbpEEhgHDhXkzdo8tXgkw=
 ```
 
+### 6. HTTP Response Code
+
+BuzzSreen determines the success of the request based on the response code received from the publisher.
+
+* 200(ok): The code when the publisher server processed the request properly.
+
+* Response code other than 200: Retry the request 5 times exponentially within 24 hours. (1 minute, 10 minutes, 1 hour, 3 hours, 24 hours)
+
+> **Note that even if the body contains an error, BuzzScreen will not retry if the response code is 200.**
