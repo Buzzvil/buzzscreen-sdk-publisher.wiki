@@ -79,11 +79,11 @@ sgfHOC5Z66tLmlokmQEaXY39u+64gMWhLnxQAZ9ivYsTvF1isjVfaRx2BNhOADwPR6KB55/7F7iXBm5F
 
 ### 6. HTTP Response Code
 
-BuzzSreen에서 매체사에 Postback 요청을 보내고 매체사로부터 받은 응답 코드에 따라 요청의 성공 여부를 결정합니다.
+BuzzSreen은 매체사로부터 받은 응답 코드에 따라 해당 Postback 요청의 성공 여부를 결정합니다.
 
-* 200(ok): 매체 서버에서 요청을 제대로 처리한 경우의 코드입니다.
+* 200(ok): 매체 서버에서 요청을 제대로 처리한 경우의 응답 코드입니다.
 
-* 200 이외의 응답 코드: 24시간 이내, Exponential 하게 5회 재적립 요청을 합니다. 1분, 10분, 1시간, 3시간, 24시간의 빈도로 재시도 됩니다.
+* 200 이외의 응답 코드: 최대 5회까지 BuzzSreen에서 매체사로 해당 Postback 요청을 재시도합니다. Exponential하게 1분, 10분, 1시간, 3시간, 24시간의 간격을 두고 수행합니다. 
 
 > **body에 오류 내용을 담더라도 응답 코드가 200인 경우 재시도하지 않으므로 주의해 주세요.**
 

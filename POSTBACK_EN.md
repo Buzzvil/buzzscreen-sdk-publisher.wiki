@@ -82,6 +82,6 @@ BuzzSreen determines the success of the request based on the response code recei
 
 * 200(ok): The code when the publisher server processed the request properly.
 
-* Response code other than 200: Retry the request 5 times exponentially within 24 hours. (1 minute, 10 minutes, 1 hour, 3 hours, 24 hours)
+* Response code other than 200: BuzzScreen retries the request to the publisher server up to 5 times exponentially within 24 hours. (1 minute, 10 minutes, 1 hour, 3 hours, 24 hours)
 
 > **Note that even if the body contains an error, BuzzScreen will not retry if the response code is 200.**
