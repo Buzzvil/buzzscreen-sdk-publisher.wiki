@@ -25,7 +25,7 @@ API for notifying a publisher server when users earn rewards through BuzzScreen 
 | transaction_id | String(64)  | Use this to prevent duplicate rewards payouts.<br>If there exists a record with the same transaction_id in your server, don't give out the rewards to prevent duplicated payment.<br>**The maximum length of transaction_id is 64, so make sure that your system supports it beforehand.** |
 | user_id        | String  | User_id defined by publisher |
 | campaign_id    | Long    | Campaign id that offered reward points |
-| campaign_name  | String  | Campaign name that offered reward points |
+| campaign_name  | String  | Campaign name that offered reward points <br>**The maximum length of campaign_name is 255, so make sure that your system supports it beforehand.**|
 | event_at       | Long    | The timestamp of the reward event.<br>timestamp value.<br>Mostly, it's the same as the time of API request. However, it could vary in case there was the second trial of request. |
 | is_media       | Integer | <ul><li>0: Campaigns from Buzzvil</li><li>1: Campaigns from Publisher</li></ul> |
 | extra          | String  | Json serialized strings of extra campaign data defined by publisher. It can be set in the dashboard when creating ad campaigns. It might take up to 10 mins to apply updated information in case these data were changed in the middle of ongoing campaign. eg) {"sub_type": "A", "source":"external"} |

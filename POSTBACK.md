@@ -25,7 +25,7 @@
 | transaction_id | String(64)  | 포인트 중복 적립을 막기 위한 **id**.<br>같은 **transaction_id**로 요청이 온 경우에는 반드시 포인트 중복 적립이 안되도록 처리해주어야 합니다.<br>**최대 64자까지 전달될 수 있으므로, 연동 시 확인이 필요합니다.** |
 | user_id | String | 매체사에서 정의한 user_id |
 | campaign_id | Long | 포인트가 지급된 캠페인 id |
-| campaign_name | String | 포인트가 지급된 캠페인 이름 |
+| campaign_name | String | 포인트가 지급된 캠페인 이름<br>**(최대 한글 255자까지 전달될 수 있으므로 연동 시 [DB별 String 사이즈](REFERENCES)를 참조해 주세요.)**|
 | event_at | Long | 포인트 지급 시점.<br>**timestamp** 값입니다.<br>대부분 API 호출시점과 동일하지만 API 호출이 재시도인 경우 다를 수 있습니다. |
 | is_media | Integer | 0: 버즈빌측 캠페인<br>1: 매체사측 캠페인|
 | extra | String | 매체사별 자체 정의한 캠페인 데이터의 json serilaize된 스트링. 라이브 중에 캠페인 extra 정보가 바뀐 경우 실제 포인트 적립 api에서 바뀐 정보가 적용되는데에 최대 10분이 걸릴 수 있습니다. eg) {"sub_type": "A", "source":"external"} |
