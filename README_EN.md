@@ -37,6 +37,9 @@ dependencies {
     compile 'com.buzzvil:buzzscreen:1.+'
     compile 'com.google.android.gms:play-services-ads:8.4.0'
     compile 'com.google.android.gms:play-services-location:8.4.0'
+
+    // Global publishers should also add the following line. This only works with Buzzscreen SDK version higher than 1.7.0
+    compile 'com.buzzvil.buzzscreen.ext:mediation-outbrain:2.+'
 }
 
 ```
