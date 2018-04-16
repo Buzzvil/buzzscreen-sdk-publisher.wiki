@@ -234,20 +234,55 @@ dependencies {
 
 
 ### 광고/컨텐츠 피드백
-유저가 잠금화면 상의 광고나 컨텐츠에 대해 피드백을 할 수 있는 기능입니다. 세부적인 기능은 아래와 같습니다.
+유저가 잠금화면 상의 광고나 컨텐츠, 혹은 컨텐츠 채널에 대해 피드백을 할 수 있는 기능입니다. <br> 잠금화면 상에 노출된 소재 별 세부적인 기능 및 적용 방법은 아래와 같습니다.
+
+**세부 기능**
+
+> 참고: [유저 플로우](https://drive.google.com/open?id=13AFMhzZaI3kH9V3ccaQxDKNydASgWS8n)
+
 - 광고
 
     |기능|설명|
     |--------|--------|
-    |광고 숨기기|해당 광고 사라짐|
-    |광고 신고하기|신고 사유 선택 후 해당 광고 사라짐|
+    |광고 숨기기|해당 광고 즉시 노출 중단|
+    |광고 신고하기|신고 사유 선택 후 즉시 노출 중단|
+    |이 광고가 표시되는 이유는?|(Adchoice url이 있을 경우 표시) <br> 외부 브라우저로 해당 광고의 Adchoice url을 로드|
 
 - 컨텐츠
 
     |기능|설명|
     |--------|--------|
-    |컨텐츠 숨기기|해당 컨텐츠 사라짐|
-    |컨텐츠 신고하기|신고 사유 선택 후 해당 컨텐츠 사라짐|
-    |이 컨텐츠 퍼블리셔의 컨텐츠 숨기기|해당 컨텐츠 퍼블리셔의 모든 컨텐츠가 롤링 목록에서 사라짐|
+    |컨텐츠 숨기기|해당 컨텐츠 즉시 노출 중단|
+    |컨텐츠 신고하기|신고 사유 선택 후 즉시 노출 중단|
+    |"컨텐츠 채널"의 컨텐츠 숨기기|해당 컨텐츠 채널의 모든 컨텐츠가 롤링 목록에서 즉시 제거됨|
+    |숨긴 채널 보기|(컨텐츠 채널을 1개 이상 숨겼을 경우 표시) <br> 숨긴 채널 목록에서 특정 채널을 체크하면 숨김이 해제되며, 다음 할당 시부터 해당 컨텐츠 채널의 컨텐츠 재노출|
+	> "컨텐츠 채널"이란? <br> 잠금화면에 컨텐츠를 제공하는 매체사를 의미합니다. 매체사에 따라 뉴스, 건강, 연예 등 여러 카테고리의 컨텐츠를 제공할 수 있으며, 위 기능으로 하나의 컨텐츠 채널을 숨기면 카테고리를 불문하고 해당 채널의 모든 컨텐츠가 필터링됩니다.
 
-- 적용 방법 예시: 잠금화면 UI에 해당 기능을 위한 버튼을 구현하고, 해당 버튼의 onClickListener에서 `showLockerContextMenu()` 를 호출합니다.
+- 디폴트 이미지: 다이얼로그 박스에 "이 화면이 표시되는 이유는?" 메뉴가 뜨며, 클릭 시 디폴트 이미지가 뜨는 원인 및 해결 방안을 안내합니다.
+	> 디폴트 이미지란? `BuzzScreen.init()`에서 호출하는 `imageResourceIdOnFail`, 즉 네트워크 에러 혹은 일시적으로 잠금화면에 보여줄 캠페인이 없을 경우 나타나는 이미지입니다.
+
+**사용 예시**
+
+잠금화면 UI에 해당 기능을 위한 버튼을 구현하고, 해당 버튼의 `onClickListener`에서 `showLockerContextMenu()` 를 호출합니다.
+- 샘플 코드
+```Java
+findViewById(R.id.locker_menu).setOnClickListener(new View.OnClickListener() {
+
+    @Override
+    public void onClick(View v) {
+        showLockerContextMenu();
+    }
+});
+```
+
+- 메뉴 아이콘 속성 사용 예제
+```Xml
+<ImageButton
+    android:id="@+id/locker_menu"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_alignParentRight="true"
+    android:layout_marginRight="16dp"
+    android:padding="16dp"
+    android:background="@drawable/bs_locker_icon_menu"/>
+```
