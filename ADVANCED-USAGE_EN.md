@@ -232,3 +232,61 @@ For example, if `CustomLockerActivity` is the customized lock screen activity yo
 ```
 
 > **Notes** : Now that lock screen runs in a separated process from the original app, please be mindful when you provide features, which are **originally from the main app**, on the lock screen area.
+
+
+## Additional Features
+
+### Ad/Content User Feedback
+You can let users provide feedback about ads, contents or content channels showing on the lockscreen. <br> Detailed explanation and examples are as following.
+
+**Details**
+
+> Please refer to: [User Flow](https://drive.google.com/open?id=1O1OkFcn2mPrQqe6ywIaIzITrvq6WIxkX)
+
+- Ads
+
+    |Items|Details|
+    |--------|--------|
+    |Hide ad|Immediately stop the ad from showing|
+    |Report ad|After the user chooses the reason for reporting, imemdiately stop the ad from showing|
+    |Why am I seeing this?|(Appears if the ad has an Adchoice url) <br> Load Adchoice url of the ad through an external browser|
+
+- Contents
+
+    |Items|Details|
+    |--------|--------|
+    |Hide content|Immediately stop the content from showing|
+    |Report content|After the user chooses the reason for reporting, immediately stop the content from showing|
+    |Hide all from "Content Channel"|All contents from the content channel are immediately removed from the rolling list |
+    |Hidden Channels|(Appears if the user blocked 1 or more channel(s)) <br> If the user selects a channel from the list, the channel is unhidden and contents from that channel can appear from next allocation|
+    > _What is a "Content Channel"?_ <br> It refers to individual media providing contents on lockscreen. Each channel can provide contents of multiple categories such as news, health, entertainment and so on. When the user hides all from a channel, all contents from that channel are hidden regardless of the category.
+
+- Default Image: By clicking "Why am I seeing this?", users are informed on the possible reason and solution of why the image is showing.
+    > _What is "Default Image"?_ It refers to `imageResourceIdOnFail` in the `BuzzScreen.init()` method, which appears when the network connection isn't stable or there's nothing to show on the lockscreen.
+
+**How to Apply**
+
+Create a button on the lockscreen UI and call `showLockerContextMenu()` in the button's `onClickListener`.
+
+- Example
+```Java
+findViewById(R.id.locker_menu).setOnClickListener(new View.OnClickListener() {
+
+    @Override
+    public void onClick(View v) {
+        showLockerContextMenu();
+    }
+});
+```
+
+- Example of Menu Icon Attributes
+```Xml
+<ImageButton
+    android:id="@+id/locker_menu"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_alignParentRight="true"
+    android:layout_marginRight="16dp"
+    android:padding="16dp"
+    android:background="@drawable/bs_locker_icon_menu"/>
+```
