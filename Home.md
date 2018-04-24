@@ -42,6 +42,11 @@ dependencies {
 }
 
 ```
+> 구글플레이에서 2018년 8월 이후 `targetSdkVersion` 을 26으로 강제하는 [정책](https://android-developers.googleblog.com/2017/12/improving-app-security-and-performance.html)을 발표하였습니다. (신규앱: 2018년 8월 적용, 기존 앱 업데이트: 동년 11월 적용) <br>
+이에 대응하기 위해 buzzscreen sdk 1.7.1 이상에서 `compileSdkVersion` 26 & `buildToolsVersion` 26.0.2 로 설정하였으니,<br><br>
+i) 퍼블리셔 앱도 `compileSdkVersion` 26 & `buildToolsVersion` 26.0.2 로 업데이트해야 buzzscreen 버전 1.7.1 이상을 사용하실 수 있으며 <br>
+ii) 퍼블리셔 앱에서 위 두 가지 업데이트가 불가하다면 buzzscreen 버전을 1.7.0 이하로 설정해주시기 바랍니다.
+
 > `com.google.android.gms:play-services-ads:8.4.0` 와 `com.google.android.gms:play-services-location:8.4.0` 에서 사용하는 버전 8.4.0은 앱에서 사용하는 구글 플레이 서비스 버전과 동일하도록 수정바랍니다. 그렇지 않을 경우 컴파일시에 `com.android.dex.DexException` 등의 에러가 발생할 수 있습니다.
 
 
