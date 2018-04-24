@@ -43,7 +43,7 @@ dependencies {
 }
 
 ```
-> Google Play announced a [policy](https://android-developers.googleblog.com/2017/12/improving-app-security-and-performance.html) requiring new apps and app updates target a recent Android API level of 26. The policy goes into effect in August 2018 for new apps and November of the same year for app updates.<br>
+> Google Play announced a [policy](https://android-developers.googleblog.com/2017/12/improving-app-security-and-performance.html) requiring new apps and app updates set `targetSdkVersion` to 26. The policy goes into effect in August 2018 for new apps and November of the same year for app updates.<br>
 In response to the policy, we updated `compileSdkVersion` as 26 & `buildToolsVersion` as 26.0.2 in buzzscreen sdk higher than 1.7.1 . Therefore,<br><br>
 i) Your app should be updated to `compileSdkVersion` 26 & `buildToolsVersion` 26.0.2 in order to use buzzscreen version same or higher than 1.7.1<br>
 ii) If the two updates above are impossible for your app, please set buzzscreen version to 1.7.0 or lower.
