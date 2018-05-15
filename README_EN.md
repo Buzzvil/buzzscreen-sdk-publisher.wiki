@@ -106,8 +106,8 @@ public class App extends Application {
 
 - You can get `UserProfile` by calling `BuzzScreen.getInstance().getUserProfile()`.
 
-##### A list of set methods in UserProfile Class
-- `setUserId(String userId)` : Set User Id (**Required**)
+##### A list of set methods in UserProfile Class (**Required**)
+- `setUserId(String userId)` : Set User Id 
 - `setBirthYear(int birthYear)` : Set age by Year of Birth of the user in 4 digits (e.g, 1988)
 - `setGender(String gender)` : Set gender by using predefined string constants below: 
     - `UserProfile.USER_GENDER_MALE` : For male
