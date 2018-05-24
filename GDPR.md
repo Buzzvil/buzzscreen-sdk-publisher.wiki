@@ -1,23 +1,23 @@
 # General Data Protection Regulation
 
 * The General Data Protection Regulation(GDPR) is a regulation in EU law on data protection and privacy for all individuals within European Union and the European Economic Area. 
-* Following GDPR, Buzzvil has implemented additional functions for user consent and updated privacy policy. The changes here MUST be implemented for publishers who have EU traffic and are applicable to EU users ONLY. 
+* Following GDPR, Buzzvil has implemented additional functions for user consent and updated privacy policy. The changes here **MUST** be implemented for publishers who have EU traffic and are applicable to EU users **ONLY**. 
 * Children under age 16 are unable to activate lockscreen as Buzzvil will not collect user data of them to comply with GDPR. 
 
 
 ## Basic User Flow
 ### 1. Consent Dialog 
-	- Under GDPR, explicit user consent is required for lawful personal data processing.
-	- When `activateIfConsent()` is called consent dialog will be displayed on the activity where this method is called. 
+* Under GDPR, explicit user consent is required for lawful personal data processing.
+* When `activateIfConsent()` is called consent dialog will be displayed on the activity where this method is called. 
 
-	![Consent Dialog](consent_dialog.png)
+![Consent Dialog](consent_dialog.png)
 		
 			
 ### 2. Revoke Dialog 
-	- Under GDPR, users have their right to revoke their consent for data processing at any time.
-	- Appears when `showRevokeConsentDialog()` is called 
+* Under GDPR, users have their right to revoke their consent for data processing at any time.
+* Appears when `showRevokeConsentDialog()` is called 
 
-	![Revoke Dialog](revoke_dialog.png)
+![Revoke Dialog](revoke_dialog.png)
 
 
 ## Functions Need to be Modified 
@@ -25,6 +25,7 @@ Due to GDPR, following 2 functions from the existing BuzzScreen SDK should be ch
 
 ### 1. Initialization
 * `BuzzScreen.init()`
+
 	A parameter(PrivacyPolicy) is added to the existing. All parameters including this method are as follows: 
 
 	- `String appKey` : Please find the `app_key` on your BuzzScreen dashboard. 
@@ -56,6 +57,7 @@ public class App extends Application {
 
 ### 2. Lockscreen Activation
 * `BuzzScreen.getInstance().activateIfConsent(Activity activity, OnActivateListener listener)` 
+
 	Use this method instead of `BuzzScreen.getinstance().activate()`. Following 2 parameters are required. 
 
 	**Parameters**
@@ -92,9 +94,11 @@ BuzzScreen.getInstance().activateIfConsent(MainActivity.this, new BuzzScreen.OnA
 ## Functions to be Added 
 
 * `BuzzScreen.getInstance().isConsentGranted()`
+
 	Use this method to check consent status of a user. This method returns `True` if the user has already consented, and `False` if not. 
 
 * `BuzzScreen.getInstance().showRevokeConsentDialog(Activity activity, OnConsentRevokeListener listener)`
+
 	Use this method to impelemt revoke dialog.
 
 	**Parameters**
