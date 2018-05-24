@@ -1,27 +1,27 @@
 # General Data Protection Regulation
 
 * The General Data Protection Regulation(GDPR) is a regulation in EU law on data protection and privacy for all individuals within European Union and the European Economic Area. 
-* Following GDPR, Buzzvil has implemented additional functions for user consent and updated privacy policy. The changes here **MUST** be implemented for publishers who have EU traffic and are applicable to EU users **ONLY**. 
+* To comply with GDPR, Buzzvil provides additional methods for user consent and the Buzzscreen privacy policy has been updated. Publishers with EU traffic **MUST** implement these methods. Only EU users will be affected by these changes. 
 * Children under age 16 are unable to activate lockscreen as Buzzvil will not collect user data of them to comply with GDPR. 
 
 
 ## Basic User Flow
 ### 1. Consent Dialog 
 * Under GDPR, explicit user consent is required for lawful personal data processing.
-* When `activateIfConsent()` is called consent dialog will be displayed on the activity where this method is called. 
+* When `activateIfConsent()` is called, the consent dialog will be displayed on the activity where this method is called. 
 
 ![Consent Dialog](consent_dialog.png)
 		
 			
 ### 2. Revoke Dialog 
-* Under GDPR, users have their right to revoke their consent for data processing at any time.
+* Under GDPR, users have right to revoke their consent for data processing at any time.
 * Appears when `showRevokeConsentDialog()` is called. 
 
 ![Revoke Dialog](revoke_dialog.png)
 
 
-## Functions Need to be Modified 
-Due to GDPR, following 2 functions from the existing BuzzScreen SDK should be changed. 
+## The Methods That Need to be Modified (Mandatory)
+Due to GDPR, the following two methods from the existing BuzzScreen SDK should be changed. 
 
 ### 1. Initialization
 * `BuzzScreen.init()`
@@ -61,11 +61,11 @@ public class App extends Application {
 	Use this method instead of `BuzzScreen.getinstance().activate()`. Following 2 parameters are required. 
 
 	**Parameters**
-    - `Activity activity` : Pass current activity.
+    - `Activity activity` : Pass the current activity.
     - `OnActivateListener`
-        - `onActivated()` : This method will be called when lockscreen is activated. 
+        - `onActivated()` : This method will be called when the lockscreen is activated. 
     	- `onCancelledByUser()` : This method will be called when a user cancels the consent dialog.
-    	- `onNetworkError()` : This method will be called when network error occurs.
+    	- `onNetworkError()` : This method will be called when a network error occurs.
 
 **Example**
 ```java
@@ -90,21 +90,21 @@ BuzzScreen.getInstance().activateIfConsent(MainActivity.this, new BuzzScreen.OnA
     });
 ```
 
-## Functions to be Added 
-
-* `BuzzScreen.getInstance().isConsentGranted()`
-
-	Use this method to check consent status of a user. This method returns `True` if the user has already consented, and `False` if not. 
+## Additional Methods
 
 * `BuzzScreen.getInstance().showRevokeConsentDialog(Activity activity, OnConsentRevokeListener listener)`
 
-	Use this method to impelemt revoke dialog.
+	You may use this method to show a revoke dialog. It is useful when you implement your own Buzzscreen opt-out switch/button.
 
 	**Parameters**
     - `Activity activity` : Pass current activity. 
     - `OnConsentRevokeListner`
     	- `onConsentRevoked()` : This method will be called when a user revokes consent.
     	- `onCancelledByUser()` : This method will be called when a user closes the revoke dialog by pressing cancel button.
+
+* `BuzzScreen.getInstance().isConsentGranted()`
+
+	Use this method to check consent status of a user. This method returns `True` if the user has already consented, and `False` if not. It is useful when you want to manage the state of a Buzzscreen opt-out switch/button.
 
 **Example**
 
@@ -136,7 +136,7 @@ public class Constants {
 }
 ```
 2. Build `Sample App`
-3. Before running the app, change IP address into any EU country by using VPN
+3. Before running the app, make sure you change the IP address to that of any EU country
 
 
 
