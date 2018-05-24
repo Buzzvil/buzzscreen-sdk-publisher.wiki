@@ -1,7 +1,7 @@
 # General Data Protection Regulation
 
 * The General Data Protection Regulation(GDPR) is a regulation in EU law on data protection and privacy for all individuals within European Union and the European Economic Area. 
-* To comply with GDPR, Buzzvil provides additional methods for user consent and the Buzzscreen privacy policy has been updated. Publishers with EU traffic **MUST** implement these methods. Only EU users will be affected by these changes. 
+* To comply with GDPR, Buzzvil provides additional methods to obtain/manage user consent. The Buzzscreen privacy policy has also been updated accordingly. Publishers with EU traffic **MUST** implement these methods. Only EU users will be affected by these changes. 
 * Children under age 16 are unable to activate lockscreen as Buzzvil will not collect user data of them to comply with GDPR. 
 
 
