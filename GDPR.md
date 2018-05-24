@@ -15,7 +15,7 @@
 			
 ### 2. Revoke Dialog 
 * Under GDPR, users have their right to revoke their consent for data processing at any time.
-* Appears when `showRevokeConsentDialog()` is called 
+* Appears when `showRevokeConsentDialog()` is called. 
 
 ![Revoke Dialog](revoke_dialog.png)
 
@@ -62,9 +62,8 @@ public class App extends Application {
 
 	**Parameters**
     - `Activity activity` : Pass current activity.
-
     - `OnActivateListener`
-    	- `onActivated()` : This method will be called when lockscreen is activated. 
+        - `onActivated()` : This method will be called when lockscreen is activated. 
     	- `onCancelledByUser()` : This method will be called when a user cancels the consent dialog.
     	- `onNetworkError()` : This method will be called when network error occurs.
 
@@ -136,7 +135,8 @@ public class Constants {
     public static final boolean useGDPR = true;
 }
 ```
-2. Change IP address into any EU country by using VPN
+2. Build `Sample App`
+3. Before running the app, change IP address into any EU country by using VPN
 
 
 
