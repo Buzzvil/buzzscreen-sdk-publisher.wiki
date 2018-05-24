@@ -1,6 +1,7 @@
 # BuzzScreen SDK for Android
 - Buzzvil's library for integrating BuzzScreen with Android lockscreen apps.
-- ** Note: Due to the change of google policy, lockscreen app should only perform lock screen function.** Publishers who have already integrated BuzzScreen SDK inside their media app should refer to [Migration Guide](https://github.com/Buzzvil/buzzscreen-sdk-publisher-migration/wiki/README-EN).
+- **Note: Due to the change of google policy, lockscreen app should only perform lock screen function.** Publishers who have already integrated BuzzScreen SDK inside their media app should refer to [Migration Guide](https://github.com/Buzzvil/buzzscreen-sdk-publisher-migration/wiki/README-EN).
+- **Note: Following GDPR(General Data Protection Regulation), Buzzvil has implemented additional functions for user consent and updated privacy policy.  For publishers who have EU users where GDPR applies, please refer to [GDPR Guide](GDPR) for integration modification. 
 - Requires Android version 4.0.3 (API level 15) or newer.
 - Below are the key values necessary for the integration:
 	* `app_key` : Please find the `app_key` on your BuzzScreen dashboard. Please ask your account manager if the account details are not provided yet. ([Required in the `BuzzScreen.init` method](#1-initialization--call-init-and-launch))
