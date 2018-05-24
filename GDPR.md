@@ -5,32 +5,36 @@
 * Children under age 16 are unable to activate lockscreen as Buzzvil will not collect user data of them to comply with GDPR. 
 
 
-* Basic User Flow
-- 1. Consent Dialog 
+## Basic User Flow
+### 1. Consent Dialog 
 	- Under GDPR, explicit user consent is required for lawful personal data processing.
 	- When `activateIfConsent()` is called consent dialog will be displayed on the activity where this method is called. 
+
 	![Consent Dialog](consent_dialog.png)
 		
 			
-- 2. Revoke Dialog 
+### 2. Revoke Dialog 
 	- Under GDPR, users have their right to revoke their consent for data processing at any time.
 	- Appears when `showRevokeConsentDialog()` is called 
+
 	![Revoke Dialog](revoke_dialog.png)
 
 
-## Functions need to be modified 
-
+## Functions Need to be Modified 
 Due to GDPR, following 2 functions from the existing BuzzScreen SDK should be changed. 
 
 ### 1. Initialization
 * `BuzzScreen.init()`
-
 	A parameter(PrivacyPolicy) is added to the existing. All parameters including this method are as follows: 
 
-	- `String appKey` : `app_key`. Please find the `app_key` on your BuzzScreen dashboard. 
+	- `String appKey` : Please find the `app_key` on your BuzzScreen dashboard. 
+
 	- `Context context` : The application context (you can simply use `this`)
+
 	- `Class<?> lockerActivityClass` : A Lock screen activity class. You can simply use `SimpleLockerActivity.class` which is already provided in the SDK. You can also implement your own lockscreen activity class to suit unique needs of yours, by subclassing `BaseLockerActivity.class`. Please refer to 'Lock Screen Customization' on [BuzzScreen SDK Advanced Integration](ADVANCED-USAGE_EN)
+
 	- `int imageResourceIdOnFail` : An image file to be displayed when either network error occurs or there is no campaign available temporarily. Include the file as resource inside the app. Use the resource id of the image.
+
     - `PrivacyPolicy privacyPolicy` : Parameter to be used by the publisher that must receive user consent due to GDPR. For publishers who have EU users where GDPR applies, please use `PrivacyPolicy.GDPR`. 
 
 **Example**
@@ -52,11 +56,11 @@ public class App extends Application {
 
 ### 2. Lockscreen Activation
 * `BuzzScreen.getInstance().activateIfConsent(Activity activity, OnActivateListener listener)` 
-	
 	Use this method instead of `BuzzScreen.getinstance().activate()`. Following 2 parameters are required. 
 
 	**Parameters**
-    - `Activity activity` : Pass current activity. 
+    - `Activity activity` : Pass current activity.
+
     - `OnActivateListener`
     	- `onActivated()` : This method will be called when lockscreen is activated. 
     	- `onCancelledByUser()` : This method will be called when a user cancels the consent dialog.
@@ -82,17 +86,15 @@ BuzzScreen.getInstance().activateIfConsent(MainActivity.this, new BuzzScreen.OnA
         public void onNetworkError() {
             showNetworkErrorToast();
         }
-                });
+    });
 ```
 
-## Functions to be added 
+## Functions to be Added 
 
 * `BuzzScreen.getInstance().isConsentGranted()`
-
-	Use this method to check consent status of a user. Return `True` if the user has already consented, and `False` if not. 
+	Use this method to check consent status of a user. This method returns `True` if the user has already consented, and `False` if not. 
 
 * `BuzzScreen.getInstance().showRevokeConsentDialog(Activity activity, OnConsentRevokeListener listener)`
-
 	Use this method to impelemt revoke dialog.
 
 	**Parameters**
@@ -117,15 +119,14 @@ if(! BuzzScreen.getInstance().isConsentGranted()){
             public void onCancelledByUser() {
                 showCancelledToast();
             }
-	                });	
+	    });	
 }else{
 	doNotShowDialog();
 }
 ```
 
-
-## How to use sample app
-1. Set `useGDPR` to `true` in `Constants.java`
+## How to Use Sample App
+1. Set `booean useGDPR` to `true` in `Constants.java`
 ```java
 public class Constants {
     public static final boolean useGDPR = true;
