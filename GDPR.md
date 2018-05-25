@@ -1,7 +1,7 @@
 # General Data Protection Regulation
 
 * The General Data Protection Regulation(GDPR) is a regulation in EU law on data protection and privacy for all individuals within European Union and the European Economic Area. 
-* To comply with GDPR, Buzzvil provides additional methods to obtain/manage user consent. The Buzzscreen privacy policy has also been updated accordingly. Publishers with EU traffic **MUST** implement these methods. Only EU users will be affected by these changes. 
+* To comply with GDPR, Buzzvil provides additional methods to obtain/manage user consent. The BuzzScreen privacy policy has also been updated accordingly. Publishers with EU traffic **MUST** implement these methods. Only EU users will be affected by these changes. 
 * Children under age 16 are unable to activate lockscreen as Buzzvil will not collect user data of them to comply with GDPR. 
 
 
@@ -90,17 +90,17 @@ BuzzScreen.getInstance().activateIfConsent(MainActivity.this, new BuzzScreen.OnA
     });
 ```
 
-## Additional Methods
+## The Methods That Need to be Added (Mandatory)
 
 * `BuzzScreen.getInstance().showRevokeConsentDialog(Activity activity, OnConsentRevokeListener listener)`
 
-	You may use this method to show a revoke dialog. It is useful when you implement your own Buzzscreen opt-out switch/button.
+	Use this method to show a revoke dialog. It is useful when you implement your own Buzzscreen opt-out switch/button.
 
 	**Parameters**
     - `Activity activity` : Pass current activity. 
     - `OnConsentRevokeListner`
     	- `onConsentRevoked()` : This method will be called when a user revokes consent.
-    	- `onCancelledByUser()` : This method will be called when a user closes the revoke dialog by pressing cancel button.
+    	- `onCancelledByUser()` : This method will be called when a user closes the revoke dialog by pressing the cancel button.
 
 * `BuzzScreen.getInstance().isConsentGranted()`
 
@@ -129,7 +129,7 @@ if(! BuzzScreen.getInstance().isConsentGranted()){
 ```
 
 ## How to Use Sample App
-1. Set `booean useGDPR` to `true` in `Constants.java`
+1. Set `boolean useGDPR` to `true` in `Constants.java`
 ```java
 public class Constants {
     public static final boolean useGDPR = true;
