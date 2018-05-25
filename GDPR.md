@@ -94,7 +94,7 @@ BuzzScreen.getInstance().activateIfConsent(MainActivity.this, new BuzzScreen.OnA
 
 * `BuzzScreen.getInstance().showRevokeConsentDialog(Activity activity, OnConsentRevokeListener listener)`
 
-	Use this method to show a revoke dialog. It is useful when you implement your own Buzzscreen opt-out switch/button.
+	Use this method to show a revoke dialog. It is useful when you implement your own BuzzScreen opt-out switch/button.
 
 	**Parameters**
     - `Activity activity` : Pass current activity. 
@@ -104,7 +104,7 @@ BuzzScreen.getInstance().activateIfConsent(MainActivity.this, new BuzzScreen.OnA
 
 * `BuzzScreen.getInstance().isConsentGranted()`
 
-	Use this method to check consent status of a user. This method returns `True` if the user has already consented, and `False` if not. It is useful when you want to manage the state of a Buzzscreen opt-out switch/button.
+	Use this method to check consent status of a user. This method returns `True` if the user has already consented, and `False` if not. It is useful when you want to manage the state of a BuzzScreen opt-out switch/button.
 
 **Example**
 
