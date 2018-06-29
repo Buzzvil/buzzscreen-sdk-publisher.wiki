@@ -35,12 +35,12 @@ repositories {
 ...
 
 dependencies {
-    compile 'com.buzzvil:buzzscreen:1.+'
-    compile 'com.google.android.gms:play-services-ads:8.4.0'
-    compile 'com.google.android.gms:play-services-location:8.4.0'
+    compile 'com.buzzvil:buzzscreen:1.8.2'
+    compile 'com.google.android.gms:play-services-ads:12.0.1'
+    compile 'com.google.android.gms:play-services-location:12.0.1'
 
     // Global publishers should also add the following line. This only works with Buzzscreen SDK version higher than 1.7.0
-    compile 'com.buzzvil.buzzscreen.ext:mediation-outbrain:2.+'
+    compile 'com.buzzvil.buzzscreen.ext:mediation-outbrain:2.5.3.1'
 }
 
 ```
@@ -49,8 +49,10 @@ In response to the policy, we updated `compileSdkVersion` as 26 & `buildToolsVer
 i) Your app should be updated to `compileSdkVersion` 26 & `buildToolsVersion` 26.0.2 in order to use buzzscreen version same or higher than 1.7.1<br>
 ii) If the two updates above are impossible for your app, please set buzzscreen version to 1.7.0 or lower.
 
-> Please change the version number (8.4.0) in `com.google.android.gms:play-services-ads:8.4.0` and `com.google.android.gms:play-services-location:8.4.0` to match the version number of Google Play Services in your app.
+> Please change the version number (12.0.1) in `com.google.android.gms:play-services-ads:12.0.1` and `com.google.android.gms:play-services-location:12.0.1` to match the version number of Google Play Services in your app.
 Otherwise you might get compile errors such as `com.android.dex.DexException`. If you encounter any errors, please do not hesistate to contact your account manager.
+
+> Need to upgrade play service version to 12 or higher(recommend latest 15.0.1 version) due to the instability of GCM(Google Cloud Messaging) when upgraded support library version of app to 26 or higher.
 
 #### Add the following codes to `AndroidManifest.xml`.
 ```Xml
