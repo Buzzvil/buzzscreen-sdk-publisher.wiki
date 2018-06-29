@@ -36,9 +36,9 @@ repositories {
 ...
 
 dependencies {
-    compile 'com.buzzvil:buzzscreen:1.+'
-    compile 'com.google.android.gms:play-services-ads:8.4.0'
-    compile 'com.google.android.gms:play-services-location:8.4.0'
+    compile 'com.buzzvil:buzzscreen:1.8.2'
+    compile 'com.google.android.gms:play-services-ads:12.0.1'
+    compile 'com.google.android.gms:play-services-location:12.0.1'
 }
 
 ```
@@ -47,8 +47,9 @@ dependencies {
 i) 퍼블리셔 앱도 `compileSdkVersion` 26 & `buildToolsVersion` 26.0.2 로 업데이트해야 buzzscreen 버전 1.7.1 이상을 사용하실 수 있으며 <br>
 ii) 퍼블리셔 앱에서 위 두 가지 업데이트가 불가하다면 buzzscreen 버전을 1.7.0 이하로 설정해주시기 바랍니다.
 
-> `com.google.android.gms:play-services-ads:8.4.0` 와 `com.google.android.gms:play-services-location:8.4.0` 에서 사용하는 버전 8.4.0은 앱에서 사용하는 구글 플레이 서비스 버전과 동일하도록 수정바랍니다. 그렇지 않을 경우 컴파일시에 `com.android.dex.DexException` 등의 에러가 발생할 수 있습니다.
+> `com.google.android.gms:play-services-ads:12.0.1` 와 `com.google.android.gms:play-services-location:12.0.1` 에서 사용하는 버전 12.0.1은 앱에서 사용하는 구글 플레이 서비스 버전과 동일하도록 수정바랍니다. 그렇지 않을 경우 컴파일시에 `com.android.dex.DexException` 등의 에러가 발생할 수 있습니다.
 
+> support library version을 26 이상으로 올렸을 경우, GCM(Google Cloud Messaging)쪽에서 불안정한 동작이 있음으로 play service version을 12이상으로 올려야 합니다(최신 버전 15.0.1을 권장).
 
 #### `AndroidManifest.xml` 에 다음 코드를 추가합니다.
 ```Xml
