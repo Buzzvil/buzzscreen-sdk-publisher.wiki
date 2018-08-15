@@ -38,7 +38,7 @@ public class App extends Application {
 - 시계 : 레이아웃에 뷰를 추가하고, 해당 뷰에 표시되는 값은 액티비티 내의 `onTimeUpdated`에서 처리합니다.
 - 슬라이더 : 아래의 구성 요소들을 변경할 수 있습니다.
 
-###Customizable attributes in Slider
+### Customizable attributes in Slider
 ```xml
 <declare-styleable name="Slider_v2">
   <!--General-->
@@ -64,18 +64,18 @@ public class App extends Application {
 
 ![Slider Sample](slider_sample.png)
 
-    |슬라이더 속성|설명|
-    |--------|--------|
-    |slider:sl_margin_bottom|슬라이더 양쪽 뷰의 화면 하단으로부터의 거리|
-    |slider:sl_left_icon|슬라이더 왼쪽 가운데 아이콘|
-    |slider:sl_left_sub_icon|슬라이더 왼쪽 가장자리 아이콘|
-    |slider:sl_left_background|슬라이더 왼쪽 배경|
-    |slider:sl_left_text_color|슬라이더 왼쪽 텍스트 색상|
-    |slider:sl_right_*|sl_left_* 과 왼쪽/오른쪽만 바뀌고 동일|
-    |slider:sl_side_text_size|슬라이더 양쪽 텍스트의 크기|
-    |slider:sl_center_icon|슬라이더 중앙 텍스트 좌측에 위치한 아이콘|
-    |slider:sl_center_text_size|슬라이더 중앙 텍스트의 크기|
-    |slider:sl_center_view_margin_bottom|슬라이더 중앙 뷰의 화면 하단으로부터의 거리|
+|슬라이더 속성|설명|
+|--------|--------|
+|slider:sl_margin_bottom|슬라이더 양쪽 뷰의 화면 하단으로부터의 거리|
+|slider:sl_left_icon|슬라이더 왼쪽 가운데 아이콘|
+|slider:sl_left_sub_icon|슬라이더 왼쪽 가장자리 아이콘|
+|slider:sl_left_background|슬라이더 왼쪽 배경|
+|slider:sl_left_text_color|슬라이더 왼쪽 텍스트 색상|
+|slider:sl_right_*|sl_left_* 과 왼쪽/오른쪽만 바뀌고 동일|
+|slider:sl_side_text_size|슬라이더 양쪽 텍스트의 크기|
+|slider:sl_center_icon|슬라이더 중앙 텍스트 좌측에 위치한 아이콘|
+|slider:sl_center_text_size|슬라이더 중앙 텍스트의 크기|
+|slider:sl_center_view_margin_bottom|슬라이더 중앙 뷰의 화면 하단으로부터의 거리|
 
 ### cf. Slider Default Style (Used in SimpleLockerSlidingActivity)
 ```xml
