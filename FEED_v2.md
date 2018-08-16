@@ -5,7 +5,7 @@ Feed 를 연동할 경우, 기존의 Campaign rolling 기능이 아닌, 스와�
 - module 내 `build.gradle` 의 `dependencies` 에 Feed SDK 추가
     - Android Support library 25 이상을 사용해야 합니다.
 ```groovy
-compile 'com.buzzvil.buzzscreen.ext:feed-sdk:1.0.1'
+compile 'com.buzzvil.buzzscreen.ext:feed-sdk:1.0.3.1'
 ```
 
 - Feed 설정 켜기 : `BuzzScreen.init()` 호출 이후 `BuzzScreen.getInstance().setUseFeed(true)` 메소드를 호출하여 Feed 기능을 켤 수 있습니다. Feed사용시에는 `BaseLockerActivity`가 아닌 `BaseLockserSlidingActivity`를 상속받은 잠금화면 액티비티 클래스를 사용해야합니다. 커스터마이징을 하지 않는 경우 SDK내에서 제공하는 `SimpleLockerSlidingActivity.class`를 설정합니다. 커스터마이징을 하는 경우 직접 구현한 잠금화면 액티비티 클래스를 설정합니다. 자세한 사항은 [잠금화면 커스터마이징 가이드](FEED_v2#잠금화면-커스터마이징-가이드---전체-화면-슬라이딩-버전) 설명을 참조하세요.
