@@ -40,7 +40,7 @@ dependencies {
     compile 'com.google.android.gms:play-services-ads:12.0.1'
     compile 'com.google.android.gms:play-services-location:12.0.1'
 
-    //optional: Mobvista 연동 파트너사의 경우 아래의 코드 추가가 필요하다
+    //optional: Mobvista 연동 파트너사의 경우 아래의 코드 추가가 필요하다. (BuzzScreen SDK 1.8.5.1 이상)
     compile 'com.buzzvil.buzzscreen.ext:mediation-mobvista:8.11.2.0'
 }
 
