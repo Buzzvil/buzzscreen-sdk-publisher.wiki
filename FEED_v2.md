@@ -123,4 +123,4 @@ slider.setOnSwipeListener(new Slider.OnSwipeListener() {
 });
 ```
 
-- 좌/우 포인트 업데이트 : 캠페인 롤링 시 각각의 캠페인에 따라 화면에 표시되는 좌/우 포인트 변경이 필요합니다. 캠페인 롤링 시 캠페인이 변할 때마다 BaseLockerSlidingActivity 내의 함수인 onCurrentCampaignUpdated 가 호출되므로 이를 오버라이딩하여 이 함수의 파라미터로 전달되는 campaign 정보를 이용해 Slider.setLeftText와 Slider.setRightText를 통해 포인트 정보를 업데이트 해야 합니다.
+- 좌/우 포인트 업데이트 : 첫화면에 노출되는 각각의 캠페인에 따라 화면에 표시되는 좌/우 포인트 변경이 필요합니다. 캠페인이 변할 때마다 BaseLockerSlidingActivity 내의 함수인 onCurrentCampaignUpdated 가 호출되므로 이를 오버라이딩하여 이 함수의 파라미터로 전달되는 campaign 정보를 이용해 Slider.setLeftText와 Slider.setRightText를 통해 포인트 정보를 업데이트 해야 합니다.
