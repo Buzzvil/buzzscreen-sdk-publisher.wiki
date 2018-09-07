@@ -66,10 +66,22 @@ ii) 퍼블리셔 앱에서 위 두 가지 업데이트가 불가하다면 buzzsc
         <meta-data
             android:name="com.buzzvil.locker.mediation.baidu.plist"
             android:value="<plist>" />
+
+
+        <!--optional: Mobvista 연동 파트너사의 경우 아래의 메타데이터 추가 필요 (BuzzScreen SDK 1.8.5.1 이상)-->
+        <meta-data
+            android:name="com.buzzvil.locker.mediation.mobvista.app_id"
+            android:value="<app_id>" />
+
+        <meta-data
+            android:name="com.buzzvil.locker.mediation.mobvista.app_key"
+            android:value="<app_key>" />
+
     </application>
 </manifest>
 ```
 > `<app_license>` 및 `<plist>` 는 파트너십 매니저에게 문의 바랍니다.
+> Mobivista 연동 파트너의 경우 `<app_id>` 및 `<app_key>`를 추가해야합니다. 파트너십 매니저에게 문의 바랍니다.
 
 ### 2. 메소드 호출
 버즈스크린을 안드로이드 앱에 연동하기 위해서는
