@@ -1,0 +1,50 @@
+# Optional : ADN 연동 가이드
+아래의 가이드는 버즈스크린 SDK 연동에 앞서 미리 승인을 받은 퍼블리셔에 한해 추가되는 Adnetwork 연동 가이드 입니다. 해당 Adnetwork을 추가하기 위해서는 꼭 버즈빌 BD팀과 협의가 필요하며, 승인되지 않은 퍼블리셔가 사용할 경우 연동상에 문제가 발생 할 수도 있습니다.
+
+##1. Mopub - KR
+버즈스크린 SDK의 Mopub mediation library를 연동하는 방법입니다. Mopub은 연동전 승인이 *반드시* 이루어져야하므로 담당 BD 매니저와 상의 후 적용되어야합니다.
+
+### 모듈 내의 `build.gradle` 에 다음 코드를 추가합니다.
+
+```
+repositories {
+    maven { url "https://dl.bintray.com/buzzvil/buzzscreen/" }
+    maven { url "http://dl.appnext.com/" }
+}
+
+...
+
+dependencies {
+    compile 'com.buzzvil.buzzscreen.ext:mediation-mopub:5.00.0.1'
+}
+
+```
+
+### `AndroidManifest.xml` 에 다음 코드를 추가합니다.
+```Xml
+<manifest>
+    <application>
+        ...
+        <meta-data
+            android:name="com.buzzvil.locker.mediation.mopub.ad_unit_id"
+            android:value="<unit_id>" />
+        ...
+    </application>
+</manifest>
+```
+> `<unit_id>` 는 파트너십 매니저에게 문의 바랍니다.
+
+#### App의 minSDKversion이 14인 경우 아래 코드를 `AndroidManifest.xml` 에 추가합니다.
+**주의** : 
+버즈스크린 SDK는 minSDK 15를 적극 권장하고 있으나, 불가피한 경우 다음 코드를 참고하시어 앱의 AndroidManifest.xml에서 override를 진행하면 됩니다.
+```Xml
+<manifest>
+    <application>
+        ...
+        <meta-data
+            android:name="com.buzzvil.locker.mediation.mopub.ad_unit_id"
+            android:value="<unit_id>" />
+        ...
+    </application>
+</manifest>
+```
