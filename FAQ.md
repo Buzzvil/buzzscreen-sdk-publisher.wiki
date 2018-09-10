@@ -104,6 +104,9 @@ com.buzzvil.locker.mediation.baidu,
 com.buzzvil.buzzscreen.sdk.migration,
 com.buzzvil.exoplayer2,
 com.buzzvil.buzzscreen.sdk.bridge" />
+// optional : 아래 두개의 library는 해당 Adnetwork 연동시에만 추가가 필요합니다.
+// com.buzzvil.locker.mediation.mopub
+// com.buzzvil.locker.mediation.mobvista
 ```
 
 ### 디자인
