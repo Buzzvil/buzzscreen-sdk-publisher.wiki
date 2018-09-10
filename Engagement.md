@@ -1,16 +1,18 @@
 # Engagement 연동 사항
 배경을 해당 가이드는 M앱에서의 BuzzScreen을 다시 on하여 유저의 잠금화면 opt-in 비율을 높이고, 이를 통한 L앱의 유저 증대에 그 목적이 있습니다. 
 
-## 0, 기본 개요
-[튜토리얼 레이아웃 이미지 추가 예정]
+## 0. 기본 개요
+![튜토리얼 레이아웃 예시 이미지](tutorial.png)
 SDK에서 함수로 제공되는 튜토리얼 기능은 버튼 클릭 방식으로 넘어가도록 구성되어 있습니다. 퍼블리셔는 아래의 메소드를 사용하여 튜토리얼 이미지 및 버튼의 리소스를 설정 할 수 있으며, 별도의 튜토리얼 이미지나 버튼 디자인을 제작하지 않는 경우 Sample App에 구현되어있는 튜토리얼 이미지와 버튼의 리소스를 M앱내 리소스에 포함시켜 사용합니다.
 
+> **주의** : 버튼은 예시 이미지에 보여지는 위치에 고정되어있음에 유의해주세요. 버튼 이미지 위치를 변경하기 위해서는 퍼블리셔 자체적으로 튜토리얼을 구현해야합니다.
+
 ## 1. 적용 방법
-아래의 메소드는 BuzzScreen SDK 버젼 XXXX 이상부터 사용할 수 있습니다. build.gradle에 BuzzScreen dependency의 버젼을 명시하여 사용하는 경우, XXXX버젼으로 변경해야합니다. 
+아래의 메소드는 BuzzScreen SDK 버젼 1.8.8.0 이상부터 사용할 수 있습니다. build.gradle에 BuzzScreen dependency의 버젼을 명시하여 사용하는 경우, 1.8.8.0 이상 버젼으로 변경해야합니다. 
 ```
 dependencies {
     ...
-    compile 'com.buzzvil:buzzscreen:1.8.5.1'     // 버젼 변경 필요!!!
+    compile 'com.buzzvil:buzzscreen:1.8.8.0'
     ...
 }
 ```
@@ -23,9 +25,21 @@ dependencies {
 
 **사용 예시**
 ```Java
-// 예시 추가 예정 
-public void useTutorial(@NonNull List<Integer> imageDrawables, int buttonDrawable)
-    
+public class MainActivity extends Activity {
+    ...
+
+    // Tutorial 이미지 resource를 List에 추가 
+    List<Integer> tutorialResIds = new ArrayList<>();
+    tutorialResIds.add(R.drawable.lockscreen_tutorial_1);
+    tutorialResIds.add(R.drawable.lockscreen_tutorial_2);
+    tutorialResIds.add(R.drawable.lockscreen_tutorial_3);
+
+    // 위 List와 Button에 사용할 resource를 사용하여 useTutorial 호출
+    // useTutorial을 activate 전에 호출해야 Tutorial이 있는 잠금화면이 활성화 됩니다.
+    BuzzScreen.getInstance().useTutorial(tutorialResIds, R.drawable.lockscreen_tutorial_button);
+    BuzzScreen.getInstance().activate();
+    ...
+}    
 ```
 
 ## 3. 추가 변경 사항
