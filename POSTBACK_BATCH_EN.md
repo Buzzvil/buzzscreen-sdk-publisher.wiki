@@ -14,7 +14,7 @@ This postback API is only for publishers who are using *Batch* postback. For det
  
 ### 4. HTTP Request Parameters
 
-* Parameters used for batch postback is basically the same as those of [real time postback](POSTBACK_EN.md). But in batch postback, the definition and value of paramters might differ as desribed in this doc. 
+* Parameters used for batch postback is basically the same as those of [real time postback](POSTBACK_EN). But in batch postback, the definition and value of paramters might differ as desribed in this doc. 
 
 * Optional Parameters
     * `data` : This is only included when parameter encryption is enabled.(please refer to 5. HTTP Request Parameter Encryption)
