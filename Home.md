@@ -26,24 +26,26 @@
 ### 1. 설정
 
 #### 모듈 내의 `build.gradle` 에 다음 코드를 추가합니다.
+> **주의** BuzzScreen SDK 1.8.9.0 이상 버젼부터 repository와 mediation dependency의 경로/이름이 변경되었습니다. 아래 sample을 참조하세요.
 
 ```
 repositories {
-    maven { url "https://dl.bintray.com/buzzvil/buzzscreen/" }
+    //maven { url "https://dl.bintray.com/buzzvil/buzzscreen/" } //BuzzScreen SDK 1.8.5.1 이하 버젼 사용인 경우
+    maven { url "https://dl.bintray.com/buzzvil/maven/" } //BuzzScreen SDK 1.8.9.0 이상 버젼 사용인 경우
     maven { url "http://dl.appnext.com/" }
 }
 
 ...
 
 dependencies {
-    compile 'com.buzzvil:buzzscreen:1.8.5.1'
+    compile 'com.buzzvil:buzzscreen:1.8.9.0'
     compile 'com.google.android.gms:play-services-ads:12.0.1'
     compile 'com.google.android.gms:play-services-location:12.0.1'
 
     //optional: Mobvista 연동 파트너사의 경우 아래의 코드 추가가 필요하다. (BuzzScreen SDK 1.8.5.1 이상)
-    compile 'com.buzzvil.buzzscreen.ext:mediation-mobvista:8.11.2.0'
+    //compile 'com.buzzvil.buzzscreen.ext:mediation-mobvista:8.11.2.0' //BuzzScreen SDK 1.8.5.1 버젼 사용인 경우
+    complie 'com.buzzvil.mediation:sdk-mobvista:8.11.2.0' //BuzzScren SDK 1.8.9.0 이상 버젼 사용인 경우
 }
-
 ```
 > 구글플레이에서 2018년 8월 이후 `targetSdkVersion` 을 26으로 강제하는 [정책](https://android-developers.googleblog.com/2017/12/improving-app-security-and-performance.html)을 발표하였습니다. (신규앱: 2018년 8월 적용, 기존 앱 업데이트: 동년 11월 적용) <br>
 이에 대응하기 위해 buzzscreen sdk 1.7.1 이상에서 `compileSdkVersion` 26 & `buildToolsVersion` 26.0.2 로 설정하였으니,<br><br>

@@ -25,10 +25,12 @@ The following API server should be prepared for the service of lockscreen applic
 ### 1. Add Libraries
 
 #### Add the following codes to `build.gradle` in your app module.
+> **Caution** Starting from BuzzScreen SDK 1.8.9.0, repositories url and the name/route of mediation dependency have been changed. Please refer below.
 
 ```
 repositories {
-    maven { url "https://dl.bintray.com/buzzvil/buzzscreen/" }
+    //maven { url "https://dl.bintray.com/buzzvil/buzzscreen/" } // BuzzScreen SDK 1.8.5.1 and below
+    maven { url "https://dl.bintray.com/buzzvil/maven/" } // BuzzScreen SDK 1.8.9.0 and above
     maven { url "http://dl.appnext.com/" }
 }
 
@@ -40,7 +42,8 @@ dependencies {
     compile 'com.google.android.gms:play-services-location:12.0.1'
 
     // Global publishers should also add the following line. This only works with Buzzscreen SDK version higher than 1.7.0
-    compile 'com.buzzvil.buzzscreen.ext:mediation-outbrain:2.5.3.1'
+    //compile 'com.buzzvil.buzzscreen.ext:mediation-outbrain:2.5.3.1' // BuzzScreen SDK 1.8.5.1 and below
+    compile 'com.buzzvil.mediation:sdk-outbrain:2.5.3.0' // BuzzScreen SDK 1.8.9.0 and above
 }
 
 ```
