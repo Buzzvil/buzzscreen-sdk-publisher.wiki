@@ -28,7 +28,7 @@
 #### 모듈 내의 `build.gradle` 에 다음 코드를 추가합니다.
 > **주의** BuzzScreen SDK 1.8.9.0 이상 버젼부터 repository와 mediation dependency의 경로/이름이 변경되었습니다. 아래 sample을 참조하세요.
 
-```
+```Gradle
 repositories {
     //maven { url "https://dl.bintray.com/buzzvil/buzzscreen/" } //BuzzScreen SDK 1.8.5.1 이하 버젼 사용인 경우
     maven { url "https://dl.bintray.com/buzzvil/maven/" } //BuzzScreen SDK 1.8.9.0 이상 버젼 사용인 경우
