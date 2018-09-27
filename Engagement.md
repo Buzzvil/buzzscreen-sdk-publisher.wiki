@@ -9,6 +9,7 @@ SDK에서 함수로 제공되는 튜토리얼 기능은 버튼 클릭 방식으�
 
 ## 1. 적용 방법
 아래의 메소드는 BuzzScreen SDK 버젼 1.8.9.0 이상부터 사용할 수 있습니다. build.gradle에 BuzzScreen dependency의 버젼을 명시하여 사용하는 경우, 1.8.9.0 이상 버젼으로 변경해야합니다. 
+> **주의** BuzzScreen SDK 1.8.9.0 이상 버젼부터 repository와 mediation dependency의 경로/이름이 변경되었습니다. 자세한 내용은 (BuzzScreen 가이드)[home]를 참조하세요.
 
 ```
 dependencies {
