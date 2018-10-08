@@ -6,16 +6,18 @@
 
 ### 모듈 내의 `build.gradle` 에 다음 코드를 추가합니다.
 
-```
+```Gradle
 repositories {
-    maven { url "https://dl.bintray.com/buzzvil/buzzscreen/" }
-    maven { url "http://dl.appnext.com/" }
+    //maven { url "https://dl.bintray.com/buzzvil/buzzscreen/" } //BuzzScreen SDK 1.8.5.1 이하 버젼 사용인 경우
+    maven { url "https://dl.bintray.com/buzzvil/maven/" } //BuzzScreen SDK 1.8.9.0 이상 버젼 사용인 경우
+    
 }
 
 ...
 
 dependencies {
-    compile 'com.buzzvil.buzzscreen.ext:mediation-mopub:5.00.0.1'
+    //compile 'com.buzzvil.buzzscreen.ext:mediation-mopub:5.00.0.1'//BuzzScreen SDK 1.8.5.1 버젼 사용인 경우
+    complie 'com.buzzvil.mediation:sdk-mopub:5.3.0.0' //BuzzScren SDK 1.8.9.0 이상 버젼 사용인 경우
 }
 
 ```
