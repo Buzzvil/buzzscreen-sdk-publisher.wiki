@@ -37,7 +37,7 @@ repositories {
 ...
 
 dependencies {
-    compile 'com.buzzvil:buzzscreen:1.8.5.1'
+    compile 'com.buzzvil:buzzscreen:1.8.9.2'
     compile 'com.google.android.gms:play-services-ads:12.0.1'
     compile 'com.google.android.gms:play-services-location:12.0.1'
 
