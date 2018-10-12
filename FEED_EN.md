@@ -5,7 +5,7 @@ Feed provides a function that shows news feed which can be entered through swipe
 - Add Feed SDK to `dependencies` in `build.gradle` in module
     - Need to use Android Support library version 25 or higher. 
 ```groovy
-compile 'com.buzzvil.buzzscreen.ext:feed-sdk:1.0.3.1'
+compile 'com.buzzvil.buzzscreen.ext:feed-sdk:2.0.1.0'
 ```
 
 
