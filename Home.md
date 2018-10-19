@@ -85,7 +85,7 @@ ii) v7 appcompat library version을 26.0.2 이상으로 올려야 합니다.
 </manifest>
 ```
 > `<app_license>` 및 `<plist>` 는 파트너십 매니저에게 문의 바랍니다.
-> Mobivista 연동 파트너의 경우 `<app_id>` 및 `<app_key>`를 추가해야합니다. 파트너십 매니저에게 문의 바랍니다.
+> Mobvista 연동 파트너의 경우 `<app_id>` 및 `<app_key>`를 추가해야합니다. 파트너십 매니저에게 문의 바랍니다.
 
 ### 2. 메소드 호출
 버즈스크린을 안드로이드 앱에 연동하기 위해서는
