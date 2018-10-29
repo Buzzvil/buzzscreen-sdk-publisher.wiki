@@ -2,7 +2,7 @@
 > [English Version Link](README_EN)
 * 버즈스크린을 안드로이드 잠금화면 애플리케이션에 연동하기 위한 라이브러리입니다.
 * **주의: 구글 정책 변경으로 잠금화면 앱은 잠금화면 기능만을 수행해야 하므로 잠금화면 이외의 목적을 가진 애플리케이션에는 잠금화면을 넣을 수 없습니다.** 기존에 미디어앱 내부에 BuzzScreen SDK를 연동했던 퍼블리셔들은 [마이그레이션 가이드](https://github.com/Buzzvil/buzzscreen-sdk-publisher-migration/wiki)를 참고해 주세요.
-* 안드로이드 버전 지원 : Android 4.0.3(API Level 15) 이상
+* 안드로이드 버전 지원 : Android 4.0.3 (API Level 15) 이상
 * 신규 연동을 위해 발급받아야 하는 키 값 들
     * `app_key` : 버즈빌 파트너십 매니저에게 발급받은 어드민에서 확인 가능([`BuzzScreen.init` 메소드에서 필요](#1-초기화--init-호출-및-launch-호출로-이루어집니다))
     * `app_license` : 버즈빌 파트너십 매니저에게 문의([`AndroidManifest.xml` 설정에서 필요](#androidmanifestxml-에-다음-코드를-추가합니다))
@@ -37,7 +37,7 @@ repositories {
 ...
 
 dependencies {
-    implementation 'com.buzzvil:buzzscreen:1.8.9.2'
+    implementation 'com.buzzvil:buzzscreen:1.9.0.7'
     implementation 'com.google.android.gms:play-services-ads:12.0.1'
     implementation 'com.google.android.gms:play-services-location:12.0.1'
 
@@ -68,7 +68,7 @@ ii) v7 appcompat library version을 26.0.2 이상으로 올려야 합니다.
             android:name="app_license"
             android:value="<app_license>" />
 
-        <!-- BuzzScreen SDK 1.9.0.6 이상 사용 시 아래 plist 관련 코드는 불필요 -->
+        <!-- BuzzScreen SDK 1.9.0.7 이상 사용 시 아래 plist 관련 코드는 불필요 -->
         <meta-data
             android:name="com.buzzvil.locker.mediation.baidu.plist"
             android:value="<plist>" />
