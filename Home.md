@@ -3,10 +3,9 @@
 * 버즈스크린을 안드로이드 잠금화면 애플리케이션에 연동하기 위한 라이브러리입니다.
 * **주의: 구글 정책 변경으로 잠금화면 앱은 잠금화면 기능만을 수행해야 하므로 잠금화면 이외의 목적을 가진 애플리케이션에는 잠금화면을 넣을 수 없습니다.** 기존에 미디어앱 내부에 BuzzScreen SDK를 연동했던 퍼블리셔들은 [마이그레이션 가이드](https://github.com/Buzzvil/buzzscreen-sdk-publisher-migration/wiki)를 참고해 주세요.
 * 안드로이드 버전 지원 : Android 4.0.3(API Level 15) 이상
-* 연동을 하기 위해 발급받아야 하는 키 값 들
+* 신규 연동을 위해 발급받아야 하는 키 값 들
     * `app_key` : 버즈빌 파트너십 매니저에게 발급받은 어드민에서 확인 가능([`BuzzScreen.init` 메소드에서 필요](#1-초기화--init-호출-및-launch-호출로-이루어집니다))
     * `app_license` : 버즈빌 파트너십 매니저에게 문의([`AndroidManifest.xml` 설정에서 필요](#androidmanifestxml-에-다음-코드를-추가합니다))
-    * `plist` : 버즈빌 파트너십 매니저에게 문의([`AndroidManifest.xml` 설정에서 필요](#androidmanifestxml-에-다음-코드를-추가합니다))
 
 * 모든 연동작업 완료 후 연동한 앱 APK 파일을 버즈빌 파트너십 매니저에게 전달 후 승인 과정을 거쳐 라이브하게 됩니다.
 > 1.4.0 이전 버전의 SDK를 연동한 퍼블리셔들은 [1.4.0 버전 업그레이드 가이드](MIGRATION-TO-1.4.0)를 참고해 주세요.
@@ -38,19 +37,20 @@ repositories {
 ...
 
 dependencies {
-    compile 'com.buzzvil:buzzscreen:1.8.9.2'
-    compile 'com.google.android.gms:play-services-ads:12.0.1'
-    compile 'com.google.android.gms:play-services-location:12.0.1'
+    implementation 'com.buzzvil:buzzscreen:1.8.9.2'
+    implementation 'com.google.android.gms:play-services-ads:12.0.1'
+    implementation 'com.google.android.gms:play-services-location:12.0.1'
 
     //optional: Mobvista 연동 파트너사의 경우 아래의 코드 추가가 필요하다. (BuzzScreen SDK 1.8.5.1 이상)
-    //compile 'com.buzzvil.buzzscreen.ext:mediation-mobvista:8.11.2.0' //BuzzScreen SDK 1.8.5.1 버젼 사용인 경우
-    complie 'com.buzzvil.mediation:sdk-mobvista:8.11.2.0' //BuzzScren SDK 1.8.9.0 이상 버젼 사용인 경우
+    //implementation 'com.buzzvil.buzzscreen.ext:mediation-mobvista:8.11.2.0' //BuzzScreen SDK 1.8.5.1 버젼 사용인 경우
+    implementation 'com.buzzvil.mediation:sdk-mobvista:8.11.2.0' //BuzzScren SDK 1.8.9.0 이상 버젼 사용인 경우
 }
 ```
 > 구글플레이에서 2018년 8월 이후 `targetSdkVersion` 을 26으로 강제하는 [정책](https://android-developers.googleblog.com/2017/12/improving-app-security-and-performance.html)을 발표하였습니다. (신규앱: 2018년 8월 적용, 기존 앱 업데이트: 동년 11월 적용) <br>
 이에 대응하기 위해 buzzscreen sdk 1.7.1 이상에서 `compileSdkVersion` 26 & `buildToolsVersion` 26.0.2 로 설정하였으니,<br><br>
 i) 퍼블리셔 앱도 `compileSdkVersion` 26 & `buildToolsVersion` 26.0.2 로 업데이트해야 buzzscreen 버전 1.7.1 이상을 사용하실 수 있으며 <br>
-ii) 퍼블리셔 앱에서 위 두 가지 업데이트가 불가하다면 buzzscreen 버전을 1.7.0 이하로 설정해주시기 바랍니다.
+ii) 퍼블리셔 앱에서 위 두 가지 업데이트가 불가하다면 buzzscreen 버전을 1.7.0 이하로 설정해주시기 바랍니다.<br>
+단, gradle 3.x.x. 이상 버전을 사용할 경우 `buildToolsVersion` 은 명시하지 않아도 됩니다.
 
 > `com.google.android.gms:play-services-ads:12.0.1` 와 `com.google.android.gms:play-services-location:12.0.1` 에서 사용하는 버전 12.0.1은 앱에서 사용하는 구글 플레이 서비스 버전과 동일하도록 수정바랍니다. 그렇지 않을 경우 컴파일시에 `com.android.dex.DexException` 등의 에러가 발생할 수 있습니다.
 
@@ -67,6 +67,8 @@ ii) v7 appcompat library version을 26.0.2 이상으로 올려야 합니다.
         <meta-data
             android:name="app_license"
             android:value="<app_license>" />
+
+        <!-- BuzzScreen SDK 1.9.0.6 이상 사용 시 아래 plist 관련 코드는 불필요 -->
         <meta-data
             android:name="com.buzzvil.locker.mediation.baidu.plist"
             android:value="<plist>" />
@@ -84,8 +86,8 @@ ii) v7 appcompat library version을 26.0.2 이상으로 올려야 합니다.
     </application>
 </manifest>
 ```
-> `<app_license>` 및 `<plist>` 는 파트너십 매니저에게 문의 바랍니다.
-> Mobvista 연동 파트너의 경우 `<app_id>` 및 `<app_key>`를 추가해야합니다. 파트너십 매니저에게 문의 바랍니다.
+> * `<app_license>` 는 파트너십 매니저에게 문의 바랍니다.<br>
+> * Mobvista 연동 파트너의 경우 `<app_id>` 및 `<app_key>`를 추가해야합니다. 파트너십 매니저에게 문의 바랍니다.
 
 ### 2. 메소드 호출
 버즈스크린을 안드로이드 앱에 연동하기 위해서는
