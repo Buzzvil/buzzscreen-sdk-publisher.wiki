@@ -226,12 +226,18 @@ dependencies {
 반드시 사용할 필요는 없지만 잠금화면 유저경험을 위해 제공하는 간단한 기능 모음입니다.
 
 ### 잠시 쉬기
-버즈스크린을 잠시 꺼두기 위해 사용할 수 있습니다.
-- `BuzzScreen.getInstance().snooze(int snoozeForSecs)` : 버즈스크린이 활성화된 상태에서 이 함수를 호출하면 snoozeForSecs 초 동안 버즈스크린이 잠금화면에 나타나지 않습니다. snoozeForSecs 후에 다시 자동으로 버즈스크린이 보여지게 됩니다.
-	> snooze 후에 BuzzScreen.getInstance().activate() 를 호출하면 바로 다시 잠금화면이 보여지게 됩니다.
+버즈스크린을 일시적으로 꺼두기 위해 사용할 수 있는 기능입니다.
 
-- `BuzzScreen.getInstance().isSnoozed()` : `BuzzScreen.getInstance().snooze(int snoozeForSecs)` 호출을 통해 현재 버즈스크린이 잠시 쉬는 상태인지 확인할 수 있습니다.
-	> 버즈스크린이 보여지는 조건 : `BuzzScreen.getInstance().isActivated() && !BuzzScreen.getInstance().isSnoozed()`
+#### 일시적으로 잠금화면을 비활성화하는 기능
+* 버즈스크린이 활성화된 상태에서 아래 함수를 호출하면, 해당되는 조건에 따라 일시적으로 버즈스크린이 잠금화면에 나타나지 않습니다. 각각 `snoozeForSecs` 후 또는 재부팅 후에 다시 자동으로 버즈스크린이 보이게 됩니다.
+    * `snoozeForSecs` 초 동안 비활성화: `BuzzScreen.getInstance().snooze(int snoozeForSecs)`
+    * 재부팅될 때까지 비활성화: `BuzzScreen.getInstance().deactivateUntilReboot()` (**주의** : BuzzScreen SDK 1.8.9.0 이상에서 사용 가능)
+> 일시적 비활성화 후에 `BuzzScreen.getInstance().activate()` 를 호출하면 바로 다시 잠금화면이 보이게 됩니다.
+
+#### 일시적 비활성화 상태 확인 기능
+* `BuzzScreen.getInstance().isSnoozed()` : `BuzzScreen.getInstance().snooze(int snoozeForSecs)` 호출을 통해 현재 버즈스크린이 `snoozeForSecs` 초 동안 쉬는 상태인지 확인할 수 있습니다.
+* `BuzzScreen.getInstance().isDeactivatedUntilReboot()` : 현재 버즈스크린이 재부팅 전까지 쉬는 상태인지 확인할 수 있습니다. 
+> 버즈스크린이 보여지는 조건 : `BuzzScreen.getInstance().isActivated() && !BuzzScreen.getInstance().isSnoozed() && !BuzzScreen.getInstance().isDeactivatedUntilReboot()`
 
 
 ### 광고/컨텐츠 피드백
