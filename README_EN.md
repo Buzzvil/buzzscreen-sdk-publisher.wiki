@@ -42,7 +42,9 @@ dependencies {
 
     // Global publishers should also add the following line. This only works with Buzzscreen SDK version higher than 1.7.0
     //implementation 'com.buzzvil.buzzscreen.ext:mediation-outbrain:2.5.3.1' // BuzzScreen SDK 1.8.5.1 and below
-    implementation 'com.buzzvil.mediation:sdk-outbrain:2.5.3.0' // BuzzScreen SDK 1.8.9.0 and above
+    //implementation 'com.buzzvil.mediation:sdk-outbrain:2.5.3.0' // BuzzScreen SDK 1.8.9.0 and above & below 1.9.0.7. Please check the note below
+    implementation 'com.buzzvil.mediation:sdk-mobvista:9.0.2' //BuzzScren SDK 1.9.0.7 and above
+}
 }
 
 ```
@@ -56,6 +58,9 @@ ii) If the two updates above are impossible for your app, please set buzzscreen 
 Otherwise you might get compile errors such as `com.android.dex.DexException`. If you encounter any errors, please do not hesistate to contact your account manager.
 
 > Need to upgrade play service version to 12 or higher(recommend latest 15.0.1 version) due to the instability of GCM(Google Cloud Messaging) when upgraded support library version of app to 26 or higher.
+
+> **Caution** : Regarding Mobvista Mediation 8.11.2.0 version <br> If you have integrated Facebook library in your app, it should be 4.28.0 version or lower to be compatible with Mobvista library. For stability issues, using BuzzScreen SDK 1.9.0.7 or above & Mobvista Mediation 9.0.2 is recommended.
+
 
 #### Add the following codes to `AndroidManifest.xml`.
 ```Xml
