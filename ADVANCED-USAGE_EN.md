@@ -65,12 +65,14 @@ If the name of class inheriting `BaseLockerActivity` is `CustomLockerActivity`:
             android:excludeFromRecents="true"
             android:launchMode="singleTask"
             android:screenOrientation="portrait"
-            android:taskAffinity="${applicationId}.Locker" />
+            android:taskAffinity="${applicationId}.Locker"
+            android:resizeableActivity="false" />
     </application>
 </manifest>
 
 ```
-> `excludeFromRecents`, `launchMode`, `screenOrientation`, `taskAffinity` must be set as above. 
+> * `excludeFromRecents`, `launchMode`, `screenOrientation`, `taskAffinity` must be set as above. 
+> * 'android:resizeableActivity="false"` is optional; the purpose is to prevent users from resizing BuzzScreen activities, which is possible in certain Samsung devices.
 
 
 #### Slider
