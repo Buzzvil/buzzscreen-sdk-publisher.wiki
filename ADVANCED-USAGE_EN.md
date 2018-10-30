@@ -72,7 +72,7 @@ If the name of class inheriting `BaseLockerActivity` is `CustomLockerActivity`:
 
 ```
 > * `excludeFromRecents`, `launchMode`, `screenOrientation`, `taskAffinity` must be set as above. 
-> * 'android:resizeableActivity="false"` is optional; the purpose is to prevent users from resizing BuzzScreen activities, which is possible in certain Samsung devices.
+> * `'android:resizeableActivity="false"` is optional; the purpose is to prevent users from resizing BuzzScreen activities, which is possible in certain Samsung devices.
 
 
 #### Slider
