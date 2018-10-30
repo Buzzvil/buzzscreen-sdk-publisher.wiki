@@ -246,7 +246,7 @@ Call the methods below when BuzzScreen is activated; it will stop showing on the
 > Call `BuzzScreen.getInstance().activate()` to show BuzzScreen on the lockscreen again.
 
 #### How to check if BuzzScreen is temporarily deactivated
-* `BuzzScreen.getInstance().isSnoozed()` : By calling `BuzzScreen.getInstance().snooze(int snoozeForSecs)`, you can figure out if BuzzScreen is currently snoozed for `snoozeForSecs` seconds.
+* `BuzzScreen.getInstance().isSnoozed()` : You can figure out if BuzzScreen is currently snoozed for `snoozeForSecs` seconds.
 * `BuzzScreen.getInstance().isDeactivatedUntilReboot()` : This method lets you know if BuzzScreen is deactivated until the device is rebooted.
 > For BuzzScreen to show on the lockscreen: `BuzzScreen.getInstance().isActivated() && !BuzzScreen.getInstance().isSnoozed() && !BuzzScreen.getInstance().isDeactivatedUntilReboot()`
 
