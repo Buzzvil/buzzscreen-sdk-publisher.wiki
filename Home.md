@@ -43,7 +43,7 @@ dependencies {
 
     //optional: Mobvista 연동 파트너사의 경우 아래의 코드 추가가 필요하다. (BuzzScreen SDK 1.8.5.1 이상)
     //implementation 'com.buzzvil.buzzscreen.ext:mediation-mobvista:8.11.2.0' //BuzzScreen SDK 1.8.5.1 버젼 사용인 경우
-    //implementation 'com.buzzvil.mediation:sdk-mobvista:8.11.2.0' //BuzzScren SDK 1.8.9.0 이상 버젼 사용인 경우, 아래 주의사항 필히 확인
+    //implementation 'com.buzzvil.mediation:sdk-mobvista:8.11.2.0' //BuzzScren SDK 1.8.9.0 이상 1.9.0.7 미만 버젼 사용인 경우, 아래 주의사항 필히 확인
     implementation 'com.buzzvil.mediation:sdk-mobvista:9.0.2' //BuzzScren SDK 1.9.0.7 이상 버젼 사용인 경우
 }
 ```
@@ -59,7 +59,7 @@ ii) 퍼블리셔 앱에서 위 두 가지 업데이트가 불가하다면 buzzsc
 i) GCM(Google Cloud Messaging)쪽에서 불안정한 동작이 있으므로 play service version을 12 이상으로 올려야 합니다(최신 버전 15.0.1을 권장).<br>
 ii) v7 appcompat library version을 26.0.2 이상으로 올려야 합니다.
 
-> **주의사항** : Mobvista Mediation 8.11.2.0 버전에 관하여 <br> 파트너사 앱 내부에 Facebook library 를 연동하고 있다면 4.28.0 또는 그보다 낮은 버전이어야 합니다. 안정성을 위해 버즈스크린 SDK 1.9.0.7 이상 & Mobvista Mediation 9.0.2 버전 이상을 연동하는 것을 권장합니다.
+> **주의사항** : Mobvista Mediation 8.11.2.0 버전에 관하여 <br> 파트너사 앱 내부에 Facebook library 를 연동하고 있다면 4.28.0 또는 그보다 낮은 버전이어야 합니다. 안정성을 위해 버즈스크린 SDK 1.9.0.7 이상 & Mobvista Mediation 9.0.2 버전을 연동하는 것을 권장합니다.
 
 
 #### `AndroidManifest.xml` 에 다음 코드를 추가합니다.
