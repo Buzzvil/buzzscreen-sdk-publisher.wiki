@@ -57,8 +57,6 @@ Otherwise you might get compile errors such as `com.android.dex.DexException`. I
 
 > Need to upgrade play service version to 12 or higher(recommend latest 15.0.1 version) due to the instability of GCM(Google Cloud Messaging) when upgraded support library version of app to 26 or higher.
 
-> **Caution** : Regarding Mobvista Mediation 8.11.2.0 version <br> If you have integrated Facebook library in your app, it should be 4.28.0 version or lower to be compatible with Mobvista library. For stability issues, using BuzzScreen SDK 1.9.0.7 or above & Mobvista Mediation 9.0.2 is recommended.
-
 
 #### Add the following codes to `AndroidManifest.xml`.
 ```Xml
