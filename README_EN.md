@@ -6,7 +6,6 @@
 - Below are the key values necessary for the integration:
 	* `app_key` : Please find the `app_key` on your BuzzScreen dashboard. Please ask your account manager if the account details are not provided yet. ([Required in the `BuzzScreen.init` method](#1-initialization--call-init-and-launch))
 	* `app_license` : Please ask your account manager. ([Required in the `AndroidManifest.xml` setting](#add-the-following-codes-to-androidmanifestxml))
-	* `plist` : Please ask your account manager. ([Required in the `AndroidManifest.xml` setting](#add-the-following-codes-to-androidmanifestxml))
 - It is required to submit the integrated APK file to your account manager for review before going live.
 
 
@@ -37,20 +36,21 @@ repositories {
 ...
 
 dependencies {
-    compile 'com.buzzvil:buzzscreen:1.8.9.2'
-    compile 'com.google.android.gms:play-services-ads:12.0.1'
-    compile 'com.google.android.gms:play-services-location:12.0.1'
+    implementation 'com.buzzvil:buzzscreen:1.9.0.7'
+    implementation 'com.google.android.gms:play-services-ads:12.0.1'
+    implementation 'com.google.android.gms:play-services-location:12.0.1'
 
     // Global publishers should also add the following line. This only works with Buzzscreen SDK version higher than 1.7.0
-    //compile 'com.buzzvil.buzzscreen.ext:mediation-outbrain:2.5.3.1' // BuzzScreen SDK 1.8.5.1 and below
-    compile 'com.buzzvil.mediation:sdk-outbrain:2.5.3.0' // BuzzScreen SDK 1.8.9.0 and above
+    //implementation 'com.buzzvil.buzzscreen.ext:mediation-outbrain:2.5.3.1' // BuzzScreen SDK 1.8.5.1 and below
+    implementation 'com.buzzvil.mediation:sdk-outbrain:2.5.3.0' // BuzzScreen SDK 1.8.9.0 and above
 }
 
 ```
 > Google Play announced a [policy](https://android-developers.googleblog.com/2017/12/improving-app-security-and-performance.html) requiring new apps and app updates set `targetSdkVersion` to 26. The policy goes into effect in August 2018 for new apps and November of the same year for app updates.<br>
 In response to the policy, we updated `compileSdkVersion` as 26 & `buildToolsVersion` as 26.0.2 in buzzscreen sdk higher than 1.7.1 . Therefore,<br><br>
 i) Your app should be updated to `compileSdkVersion` 26 & `buildToolsVersion` 26.0.2 in order to use buzzscreen version same or higher than 1.7.1<br>
-ii) If the two updates above are impossible for your app, please set buzzscreen version to 1.7.0 or lower.
+ii) If the two updates above are impossible for your app, please set buzzscreen version to 1.7.0 or lower.<br>
+**Note** : With the gradle plugin version 3.x.x or higher, you do not need to specify `buildToolsVersion`.
 
 > Please change the version number (12.0.1) in `com.google.android.gms:play-services-ads:12.0.1` and `com.google.android.gms:play-services-location:12.0.1` to match the version number of Google Play Services in your app.
 Otherwise you might get compile errors such as `com.android.dex.DexException`. If you encounter any errors, please do not hesistate to contact your account manager.
@@ -72,7 +72,7 @@ Otherwise you might get compile errors such as `com.android.dex.DexException`. I
     </application>
 </manifest>
 ```
-> Please ask your account manager for `<app_license>` and `<plist>`.
+> Please ask your account manager for `<app_license>`.
 
 ### 2. Call Methods
 In order to integrate BuzzScreen into Android apps, please follow the 3 steps below:
