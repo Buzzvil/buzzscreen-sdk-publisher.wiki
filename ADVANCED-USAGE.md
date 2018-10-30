@@ -232,8 +232,8 @@ dependencies {
 
 #### 일시적으로 잠금화면을 비활성화하는 기능
 * 버즈스크린이 활성화된 상태에서 아래 함수를 호출하면, 해당되는 조건에 따라 일시적으로 버즈스크린이 잠금화면에 나타나지 않습니다. 각각 `snoozeForSecs` 후 또는 재부팅 후에 다시 자동으로 버즈스크린이 보이게 됩니다.
-    * `snoozeForSecs` 초 동안 비활성화: `BuzzScreen.getInstance().snooze(int snoozeForSecs)`
-    * 재부팅될 때까지 비활성화: `BuzzScreen.getInstance().deactivateUntilReboot()` (**주의** : BuzzScreen SDK 1.8.9.0 이상에서 사용 가능)
+    * `BuzzScreen.getInstance().snooze(int snoozeForSecs)`: `snoozeForSecs` 초 동안 비활성화
+    * `BuzzScreen.getInstance().deactivateUntilReboot()` : 재부팅될 때까지 비활성화 (**주의** : BuzzScreen SDK 1.8.9.0 이상에서 사용 가능)
 > 일시적 비활성화 후에 `BuzzScreen.getInstance().activate()` 를 호출하면 바로 다시 잠금화면이 보이게 됩니다.
 
 #### 일시적 비활성화 상태 확인 기능
