@@ -42,7 +42,7 @@ dependencies {
 
     // Global publishers should also add the following line. This only works with Buzzscreen SDK version higher than 1.7.0
     //implementation 'com.buzzvil.buzzscreen.ext:mediation-outbrain:2.5.3.1' // BuzzScreen SDK 1.8.5.1 and below
-    //implementation 'com.buzzvil.mediation:sdk-outbrain:2.5.3.0' // BuzzScreen SDK 1.8.9.0 and above & below 1.9.0.7. Please check the note below
+    //implementation 'com.buzzvil.mediation:sdk-outbrain:2.5.3.0' // BuzzScreen SDK 1.8.9.0 or above & below 1.9.0.7. Please check the note below
     implementation 'com.buzzvil.mediation:sdk-mobvista:9.0.2' //BuzzScren SDK 1.9.0.7 and above
 }
 }
