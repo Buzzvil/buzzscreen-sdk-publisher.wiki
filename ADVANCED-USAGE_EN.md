@@ -236,6 +236,20 @@ For example, if `CustomLockerActivity` is the customized lock screen activity yo
 
 ## Additional Features
 
+### Temporary Snooze
+You can use methods below to temporarily deactivate BuzzScreen.
+
+#### How to temporarily deactivate BuzzScreen
+Call the methods below when BuzzScreen is activated; it will stop showing on the lockscreen according to its respective condition. After `snoozeForSecs` or rebooting the device will BuzzScreen automatically appear again, respectively.
+* Snooze for `snoozeForSecs` seconds: `BuzzScreen.getInstance().snooze(int snoozeForSecs)`
+* Deactivate until the device is rebooted: `BuzzScreen.getInstance().deactivateUntilReboot()` (**Caution** : available in BuzzScreen SDK 1.8.9.0 or above)
+> Call `BuzzScreen.getInstance().activate()` to show BuzzScreen on the lockscreen again.
+
+#### How to check if BuzzScreen is temporarily deactivated
+* `BuzzScreen.getInstance().isSnoozed()` : By calling `BuzzScreen.getInstance().snooze(int snoozeForSecs)`, you can figure out if BuzzScreen is currently snoozed for `snoozeForSecs` seconds.
+* `BuzzScreen.getInstance().isDeactivatedUntilReboot()` : This method lets you know if BuzzScreen is deactivated until the device is rebooted.
+> For BuzzScreen to show on the lockscreen: `BuzzScreen.getInstance().isActivated() && !BuzzScreen.getInstance().isSnoozed() && !BuzzScreen.getInstance().isDeactivatedUntilReboot()`
+
 ### Ad/Content User Feedback
 You can let users provide feedback about ads, contents or content channels showing on the lockscreen. <br> Detailed explanation and examples are as following.
 
