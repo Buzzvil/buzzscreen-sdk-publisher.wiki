@@ -97,7 +97,7 @@ ii) v7 appcompat library version을 26.0.2 이상으로 올려야 합니다.
 
 
 ##### `BaseLockerActivity` 를 상속받는 액티비티 설정
-동영상 광고의 정상적인 실행을 위한 코드로, 가로화면에서 광고를 재생한 뒤 락스크린으로 돌아왔을 때 액티비티가 유지되도록 합니다. 
+Dawin 네트워크의 동영상 광고의 정상적인 실행을 위한 코드로, 가로화면에서 광고를 재생한 뒤 락스크린으로 돌아왔을 때 액티비티가 유지되도록 합니다. (BuzzScreen SDK v1.9.2.3 이상) 
 * 예) BaseLockerActivity를 상속받은 클래스 이름이 CustomLockerActivity 인 경우
 ```Xml
 <manifest>
