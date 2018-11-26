@@ -37,7 +37,7 @@ repositories {
 ...
 
 dependencies {
-    implementation 'com.buzzvil:buzzscreen:1.9.0.7'
+    implementation 'com.buzzvil:buzzscreen:1.9.2.3'
     implementation 'com.google.android.gms:play-services-ads:12.0.1'
     implementation 'com.google.android.gms:play-services-location:12.0.1'
 
@@ -63,6 +63,8 @@ ii) v7 appcompat library version을 26.0.2 이상으로 올려야 합니다.
 
 
 #### `AndroidManifest.xml` 에 다음 코드를 추가합니다.
+
+##### 메타데이터 설정
 ```Xml
 <manifest>
     <application>
@@ -92,6 +94,21 @@ ii) v7 appcompat library version을 26.0.2 이상으로 올려야 합니다.
 ```
 > * `<app_license>` 는 파트너십 매니저에게 문의 바랍니다.<br>
 > * Mobvista 연동 파트너의 경우 `<app_id>` 및 `<app_key>`를 추가해야합니다. 파트너십 매니저에게 문의 바랍니다.
+
+
+##### `BaseLockerActivity` 를 상속받는 액티비티 설정
+동영상 광고의 정상적인 실행을 위한 코드로, 가로화면에서 광고를 재생한 뒤 락스크린으로 돌아왔을 때 액티비티가 유지되도록 합니다. 
+* 예) BaseLockerActivity를 상속받은 클래스 이름이 CustomLockerActivity 인 경우
+```Xml
+<manifest>
+    <application>
+        ...
+        <activity
+            android:name=".CustomLockerActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize" />
+    </application>
+</manifest>
+```
 
 ### 2. 메소드 호출
 버즈스크린을 안드로이드 앱에 연동하기 위해서는
@@ -157,6 +174,12 @@ public class App extends Application {
 
 - `BuzzScreen.getInstance().deactivate()` : 버즈스크린을 비활성화합니다. 이 함수가 호출되면 더이상 잠금화면에서 버즈스크린이 나타나지 않습니다.
     - `BuzzScreen.getInstance().logout()` : 유저가 로그아웃할 경우 이 함수를 호출합니다. 이 함수는 deactivate() 를 호출하며, 버즈스크린에서 사용하는 유저 정보를 디바이스에서 삭제합니다.
+
+- `BuzzScreen.getInstance().setSettings(BuzzScreen.Settings.FINISH_IN_SEC, set_seconds)` (v1.9.2.3 이상) : 버즈스크린 액티비티가 화면에 뜬 뒤 `set_seconds` 동안 유저의 활동이 없을 경우 버즈스크린이 화면에서 사라집니다. `BuzzScreen.init` 이후에 메소드를 호출합니다.
+    - 미설정 시 : 60초 동안 유저 활동이 없을 경우 동작
+    - `BuzzScreen.getInstance().setSettings(BuzzScreen.Settings.FINISH_IN_SEC, 30)` : 30초 동안 유저 활동이 없을 경우 동작
+    - `BuzzScreen.getInstance().setSettings(BuzzScreen.Settings.FINISH_IN_SEC, 0)` : 해당 기능 동작하지 않음
+
 
 ### 3. 포인트 적립 요청(포스트백)  - 서버 연동
 - 버즈스크린은 포인트 적립이 발생했을 때 직접 유저들에게 포인트를 지급하는 것이 아닙니다. 버즈스크린 서버에서는 매체사 서버로 포인트 적립 요청을 보낼 뿐이며, 실제 지급은 매체사 서버에서 처리합니다.
