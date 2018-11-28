@@ -50,3 +50,20 @@ dependencies {
     </application>
 </manifest>
 ```
+
+<br>
+
+## 2. Adfit - KR
+
+### 모듈 내 `build.gradle`에 다음 코드를 추가합니다.
+```Gradle
+repositories {
+    maven { url 'http://devrepo.kakao.com:8088/nexus/content/groups/public/' }
+}
+
+...
+
+dependencies {
+    implementation "com.buzzvil.mediation:sdk-adfit:3.0.4.0"
+}
+```
