@@ -1,5 +1,5 @@
 # BuzzScreen Postback API Guide
-> BuzzScreen SDK를 통해 유저가 포인트를 지급받은 경우 매체사에게 이 사실을 알리기 위한 API입니다.
+> BuzzScreen SDK 또는 BuzzAd Benefit SDK를 통해 유저가 포인트를 지급받은 경우 매체사에게 이 사실을 알리기 위한 API입니다.
 
 ### 1. 요청 방향
 * BuzzScreen -> 매체사
@@ -16,7 +16,7 @@
 
 * Optional Parameters
     * `base_point`, `click_type`은 `action_type`이 `a`인 경우(action 에 의해 발생한 포인트) 전달되지 않습니다.
-    * `data`는 암호화 관련 파라미터로 별도의 요청을 통해 사용할 수 있습니다.
+    * `data`는 암호화 관련 파라미터로 별도의 요청을 통해 사용할 수 있습니다. 
 
 * Info
 
@@ -36,7 +36,60 @@
 | revenue_type | String | 광고 타입. cpi, cpe, cpa 등의 값이 올 수 있습니다. 컨텐츠인 경우 빈 값입니다. |
 | ~~click_type~~ (Deprecated) | String  | (Optional) ~~랜딩/잠금해제 구분자 <ul><li>u: 잠금해제</li><li>l: 랜딩 </li></ul>~~ ||
 
-### 5. HTTP Request Parameter Encryption/Decryption
+
+### 5. HTTP Response Code
+
+BuzzSreen은 매체사로부터 받은 응답 코드에 따라 해당 Postback 요청의 성공 여부를 결정합니다.
+
+* 200(ok): 매체 서버에서 요청을 제대로 처리한 경우의 응답 코드입니다.
+
+* 200 이외의 응답 코드: 최대 5회까지 BuzzSreen에서 매체사로 해당 Postback 요청을 재시도합니다. Exponential하게 1분, 10분, 1시간, 3시간, 24시간의 간격을 두고 수행합니다. 
+
+> **body에 오류 내용을 담더라도 응답 코드가 200인 경우 재시도하지 않으므로 주의해 주세요.**
+
+<br>
+
+## (Optional) Request Parameter Validation
+
+### Add Checksum Parameter
+포스트백 데이터 검증을 위해 Request Parameters 에 Checksum parameter를 추가하고자 하는 경우 사용합니다. 
+
+#### 진행 절차
+1. BD 매니저에게 `hmac_key` 를 요청하여 키 값을 수령합니다.
+2. 전달받은 포스트백 파라미터 중 `transaction_id`, `user_id`, `campaign_id`, `point` 값으로 아래 형식대로 String을 생성합니다. (이하 `msg`)
+    * 주의사항 : `msg` 값은 인코딩되어야 하며, 각 파라미터 string 과 colon 사이에는 띄어쓰기가 없습니다.
+```python
+msg=u'{0}:{1}:{2}:{3}'.format(
+                    params['transaction_id'],
+                    params['user_id'],
+                    params['campaign_id'],
+                    params['point'],
+                ).encode('utf-8')
+```
+3. **HMAC SHA-256** 알고리즘을 사용하여 `msg` 값을 암호화합니다.
+    * key: 1번에서 발급받은 `hmac_key`
+    * data: 2번에서 생성한 `msg`
+4. 전달받은 포스트백 파라미터 중 `c` 필드의 값과 비교, 일치 여부를 확인합니다.
+    * 결과값 길이: 64자
+
+#### 예시
+* hmac_key = `12345678abcdefgh12345678abcdefgh12345678abcdefgh12345678abcdefgh`
+```json
+{
+    "transaction_id": 429482977,
+    "user_id": "testuserid76301",
+    "campaign_id": 3467,
+    "point": 2,
+    "c": "57a11e913980277b6fb628ca0aa8bf09f8dc368015a9d53db56299d5c6121998",
+...
+}
+```
+
+* msg = `429482977:testuserid76301:3467:2`
+
+<br>
+
+### HTTP Request Parameter Encryption/Decryption
 
 HTTP Request parameter를 암호화 하고 싶은 경우 사용하는 파라미터입니다. BuzzScreen 에서는 아래와 같은 순서로 파라미터를 암호화합니다.
 
@@ -77,13 +130,4 @@ HTTP Request parameter를 암호화 하고 싶은 경우 사용하는 파라미�
 sgfHOC5Z66tLmlokmQEaXY39u+64gMWhLnxQAZ9ivYsTvF1isjVfaRx2BNhOADwPR6KB55/7F7iXBm5FKU8mHmHnlR3wSomVAlcjtx77KluoYoXi/jRCvaFLGIo7vcK1GVHxS557u/XTo53/AzdPZpk/aXkvFZvWPgS+GWj1TWle0mBJ0xOgfmb8LwMfi4rvfayTph3bZeryLuphorBzMoIhf+kQLyjfIyouWVoCh6UICeRBgzTS9SlgdUA6M1PVlCsQch0zKVeTJZEFEn8478QbpEEhgHDhXkzdo8tXgkw=
 ```
 
-### 6. HTTP Response Code
-
-BuzzSreen은 매체사로부터 받은 응답 코드에 따라 해당 Postback 요청의 성공 여부를 결정합니다.
-
-* 200(ok): 매체 서버에서 요청을 제대로 처리한 경우의 응답 코드입니다.
-
-* 200 이외의 응답 코드: 최대 5회까지 BuzzSreen에서 매체사로 해당 Postback 요청을 재시도합니다. Exponential하게 1분, 10분, 1시간, 3시간, 24시간의 간격을 두고 수행합니다. 
-
-> **body에 오류 내용을 담더라도 응답 코드가 200인 경우 재시도하지 않으므로 주의해 주세요.**
 
