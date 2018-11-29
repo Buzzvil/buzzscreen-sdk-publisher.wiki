@@ -80,8 +80,7 @@ msg=u'{0}:{1}:{2}:{3}'.format(
     "user_id": "testuserid76301",
     "campaign_id": 3467,
     "point": 2,
-    "c": "57a11e913980277b6fb628ca0aa8bf09f8dc368015a9d53db56299d5c6121998",
-...
+    "c": "57a11e913980277b6fb628ca0aa8bf09f8dc368015a9d53db56299d5c6121998"
 }
 ```
 
