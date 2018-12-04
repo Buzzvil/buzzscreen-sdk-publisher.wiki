@@ -68,3 +68,18 @@ dependencies {
     implementation "com.buzzvil.mediation:sdk-adfit:3.0.4.0"
 }
 ```
+
+### `AndroidManifest.xml` 에 다음 코드를 추가합니다.
+`BaseLockerActivity` 또는 해당 액티비티를 상속받은 클래스에 아래 코드를 추가합니다. 
+
+* 예) `BaseLockerActivity`를 상속받은 클래스 이름이 `CustomLockerActivity`인 경우
+```Xml
+<manifest>
+    <application>
+        ...
+        <activity
+            android:name=".CustomLockerActivity"
+            android:configChanges="orientation" />
+    </application>
+</manifest>
+```
