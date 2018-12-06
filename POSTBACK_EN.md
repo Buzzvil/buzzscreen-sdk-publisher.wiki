@@ -23,7 +23,7 @@
 
 | Field                       | Type       | Description                                                  |
 | --------------------------- | ---------- | ------------------------------------------------------------ |
-| app_key                     | Long       | 광고 지면을 구분하는 식별자. <br/><ul><li>`app_key` of [BuzzScreen](https://github.com/Buzzvil/buzzscreen-sdk-publisher/wiki)의 </li><li>`app_key` of [BuzzAd](https://github.com/Buzzvil/buzzad-sdk-publisher#buzzad-sdk-for-android) </li><li>`unit_id` by type of [BuzzAd Benefit](https://github.com/Buzzvil/buzzad-benefit-sdk-publisher/wiki#getting-started) </li> |
+| app_key                     | Long       | Identifier for ad inventory. <br/><ul><li>`app_key` for [BuzzScreen](https://github.com/Buzzvil/buzzscreen-sdk-publisher/wiki)</li><li>`app_key` for [BuzzAd](https://github.com/Buzzvil/buzzad-sdk-publisher#buzzad-sdk-for-android) </li><li>`unit_id` for each type of [BuzzAd Benefit](https://github.com/Buzzvil/buzzad-benefit-sdk-publisher/wiki#getting-started) </li> |
 | transaction_id              | String(64) | Use this to prevent duplicate rewards payouts.<br>If there exists a record with the same transaction_id in your server, don't give out the rewards to prevent duplicated payment.<br>**The maximum length of transaction_id is 64, so make sure that your system supports it beforehand.** |
 | user_id                     | String     | User_id defined by publisher                                 |
 | campaign_id                 | Long       | Campaign id that offered reward points                       |
