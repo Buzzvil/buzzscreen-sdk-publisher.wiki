@@ -22,6 +22,7 @@
 
 | 필드 | 타입 | 설명 |
 |-----|----|-----|
+| app_key | Long | 광고 지면을 구분하는 키값. <br><ul><li>[BuzzScreen](https://github.com/Buzzvil/buzzscreen-sdk-publisher/wiki)의 `app_key`</li><li>[BuzzAd](https://github.com/Buzzvil/buzzad-sdk-publisher#buzzad-sdk-for-android) (오퍼월)의 `app_key`</li><li>[BuzzAd Benefit](https://github.com/Buzzvil/buzzad-benefit-sdk-publisher/wiki#getting-started)의 Type 별 `unit_id`</li>|
 | transaction_id | String(64)  | 포인트 중복 적립을 막기 위한 **id**.<br>같은 **transaction_id**로 요청이 온 경우에는 반드시 포인트 중복 적립이 안되도록 처리해주어야 합니다.<br>**최대 64자까지 전달될 수 있으므로, 연동 시 확인이 필요합니다.** |
 | user_id | String | 매체사에서 정의한 user_id |
 | campaign_id | Long | 포인트가 지급된 캠페인 id |
