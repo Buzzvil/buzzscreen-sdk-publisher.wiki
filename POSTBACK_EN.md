@@ -38,7 +38,67 @@
 | revenue_type                | String     | Type of ad <ul><li>cpi: cost per install (install only)</li><li>cpe: cost per engagement (install + open)</li><li>cpa: cost per action (action required by advertiser)</li><li>Set as **null** if it's content</li></ul> |
 | ~~click_type~~ (Deprecated) | String     | (Optional) An indicator for landing and swipe to unlock <ul><li>u: Swipe to unlock</li><li>l: Landing (Click) </li></ul> |
 
-### 5. HTTP Request Parameter Encryption
+### 5. HTTP Response Code
+
+BuzzSreen determines the success of the request based on the response code received from the publisher.
+
+- 200(ok): The code when the publisher server processed the request properly.
+- Response code other than 200: BuzzScreen retries the request to the publisher server up to 5 times exponentially within 24 hours. (1 minute, 10 minutes, 1 hour, 3 hours, 24 hours)
+
+> **Note that even if the body contains an error, BuzzScreen will not retry if the response code is 200.**
+
+
+
+## (Optional) Request Parameter Validation
+
+### Add Checksum Parameter
+
+Used to add Checksum parameter to validate the postback data.
+
+#### Procedure
+
+1. Ask account manager for `hmac_key`.
+2. Create a string called `msg`  with parameters(`transaction_id`, `user_id`, `campaign_id`, `point`) from the postback as shown below.
+
+```python
+msg=u'{0}:{1}:{2}:{3}'.format(
+                    params['transaction_id'],
+                    params['user_id'],
+                    params['campaign_id'],
+                    params['point'],
+                ).encode('utf-8')
+```
+
+- Note : `msg` has to be encoded and there are no space around each colon.
+
+1. Use **HMAC SHA-256** algorithm to encode `msg`.
+
+- key: `hmac_key`
+- data: `msg`
+
+1. Compare the result value to the value in field `c` from the postback for verficiation.
+
+- Length of result value: 64 characters
+
+#### Example
+
+- hmac_key = `12345678abcdefgh12345678abcdefgh12345678abcdefgh12345678abcdefgh`
+
+```json
+{
+    "transaction_id": 429482977,
+    "user_id": "testuserid76301",
+    "campaign_id": 3467,
+    "point": 2,
+    "c": "57a11e913980277b6fb628ca0aa8bf09f8dc368015a9d53db56299d5c6121998"
+}
+```
+
+- msg = `429482977:testuserid76301:3467:2`
+
+<br>
+
+### HTTP Request Parameter Encryption
 
 Guide for decrypting 'data' parameter when HTTP Request Parameter Encryption is enabled. Please follow the process below in order.
 
@@ -80,11 +140,4 @@ Please request for AES key and IV value to your account manager.
 sgfHOC5Z66tLmlokmQEaXY39u+64gMWhLnxQAZ9ivYsTvF1isjVfaRx2BNhOADwPR6KB55/7F7iXBm5FKU8mHmHnlR3wSomVAlcjtx77KluoYoXi/jRCvaFLGIo7vcK1GVHxS557u/XTo53/AzdPZpk/aXkvFZvWPgS+GWj1TWle0mBJ0xOgfmb8LwMfi4rvfayTph3bZeryLuphorBzMoIhf+kQLyjfIyouWVoCh6UICeRBgzTS9SlgdUA6M1PVlCsQch0zKVeTJZEFEn8478QbpEEhgHDhXkzdo8tXgkw=
 ```
 
-### 6. HTTP Response Code
-
-BuzzSreen determines the success of the request based on the response code received from the publisher.
-
-- 200(ok): The code when the publisher server processed the request properly.
-- Response code other than 200: BuzzScreen retries the request to the publisher server up to 5 times exponentially within 24 hours. (1 minute, 10 minutes, 1 hour, 3 hours, 24 hours)
-
-> **Note that even if the body contains an error, BuzzScreen will not retry if the response code is 200.**
+>
