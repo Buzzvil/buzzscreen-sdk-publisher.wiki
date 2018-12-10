@@ -34,7 +34,7 @@ implementation 'com.buzzvil.buzzscreen.ext:referral:1.0.4'
 
 * **Response**
   * `onSuccess(boolean referralEnabled, String code, int reward, boolean hasDone, boolean eventEnded)` : 성공 시 리턴되는 콜백으로, 버즈빌 서버에 설정된 상태에 따라 다른 값이 전달됩니다.
-    * `boolean referralEnabled` : 버즈빌 서버에서 해당 유닛의 친구추천 이벤트가 enable 되어있는지 여부
+    * `boolean referralEnabled` : 버즈빌 서버에서 친구추천 이벤트로 포인트를 지급할 수 있는 상태인지 여부
     * `String code` : 해당 유저의 추천인 코드 (**주의사항** : 버즈빌 서버에 유저로 기록되기 위해서는 잠금화면 사용이 필수이므로 잠금화면 활성화 이후에 함수 호출 필요!)
     * `int reward` : 버즈빌 서버에 설정된, 추천인과 피추천인 모두에게 지급될 포인트 금액
     * `boolean hasDone` : 해당 유저가 추천인 코드를 입력한 적이 있는지 여부. 추천인 코드를 입력하고 포인트를 받아간 이력이 있으면 True를 리턴함
@@ -48,17 +48,20 @@ implementation 'com.buzzvil.buzzscreen.ext:referral:1.0.4'
 | No | `referralEnabled` | `eventEnded` | `hasDone` | 추천인 코드 입력란 노출 여부 | 안내 문구 및 초대 메시지에 포인트 관련 내용 노출 | 유저 본인의 추천인 코드 노출 | 공유 링크에 추천인 코드 파라미터 포함* |
 | -- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | 
 | 1 | True | True | True | X | X | X | X |
-| 2 | True | True | False | O | X | X | X |
+| 2 | True | True | False | △** | X | X | X |
 | 3 | True | False | True | X | O | O | O |
 | 4 | True | False | False | O | O | O | O |
 | 5 | False | - | - | X | X | X | X |
 
 * *아래 [Advanced Usage](#앱-다운로드-링크에-referrer-paramter로-전달된-추천인-코드-받아오기) 내용 참고
+* **이벤트 종료 전에 포인트 내용이 담긴 초대 메시지를 받은 유저가, 이벤트 종료 후에 추천인 코드 입력 페이지에 접속할 경우 포인트를 지급할 것인지 여부에 따라 입력란 노출 여부를 결정합니다.
 
 <br>
 
 ### Step 2: 추천인 코드 전달 및 포인트 적립
-유저가 추천인 코드를 입력하여 제출하는 단계에 아래 메소드를 호출합니다.
+유저가 추천인 코드를 입력하여 제출하는 단계에 아래 메소드를 호출합니다. 
+> 유저가 추천인 코드 입력란에 본인의 추천인 코드를 입력하는 경우는 `callReferral()` 호출 전에 UI 단에서 막는 것을 권장합니다.
+
 * `void callReferral(Context context, String referrerCode, ReferralResponseListener listener)` : 입력된 추천인 코드를 버즈빌 서버에 전달합니다. 전달된 추천인 코드에 따라 해당되는 콜백이 리턴됩니다.
   * `Context` : Application context를 `this`로 전달
   * `String referrerCode` : 입력된 추천인 코드를 String으로 전달
@@ -66,10 +69,14 @@ implementation 'com.buzzvil.buzzscreen.ext:referral:1.0.4'
 
 * **Response**
   * `onSuccess()` : 적립 성공 시 리턴되는 콜백
-    * 포인트 적립 요청은 [BuzzScreen Postback](https://github.com/Buzzvil/buzzscreen-sdk-publisher/wiki/postback) 연동 시 버즈빌에 전달한 postback url로 전달됩니다.
+    * 포인트 적립 요청은 [BuzzScreen Postback](https://github.com/Buzzvil/buzzscreen-sdk-publisher/wiki/postback) 연동 시 버즈빌에 전달한 postback url로 전달됩니다. 
+    * 이 때 해당 포스트백의 [`action_type`](https://github.com/Buzzvil/buzzscreen-sdk-publisher/wiki/postback#4-http-request-parameters) 값
+      * 추천인: `g` (give)
+      * 피추천인: `a` (accept)
   * `onFail()` : 적립 실패 시 콜백
-    * 두 유저가 서로를 추천하는 경우 및 유효한 추천인 코드가 아닐 경우에 리턴됩니다. <br>(예: 유저 A가 유저 B의 추천인 코드로 포인트를 이미 적립받았는데 유저 B가 유저 A의 추천인 코드로 적립 시도할 경우)
-    * 입력된 추천인 코드가 피추천인과 동일할 경우, 즉 유저가 자기자신을 추천할 경우에는 별도의 안내 메시지를 띄우는 것을 권장합니다.
+    * 두 유저가 서로를 추천하는 경우 (예: 유저 A가 유저 B의 추천인 코드로 포인트를 이미 적립받았는데 유저 B가 유저 A의 추천인 코드로 적립 시도할 경우)
+    * 입력된 추천인 코드가 피추천인과 동일할 경우, 즉 유저가 자기자신을 추천할 경우
+    * 이 외에 유효한 추천인 코드가 아닐 경우
   * `onNetworkError(String errorMessage)` : 네트워크 에러 시 리턴되는 콜백
     * `String errorMessage` : 모듈에서 제공하는 기본 에러 메시지 - `“네트워크 오류 : 다시 시도해주세요”`
 
@@ -108,8 +115,9 @@ public class ReferrerReceiver extends BroadcastReceiver {
 
 3) 추천인 코드 받아오기
 
-**주의사항** : 아래 메소드의 정상 동작을 위해서는 위 2번의 `ReferrerReceiver`의 `onReceive()` 부분이 반드시 가이드대로 구현되어 있어야 합니다.
-
 ```java
 String getReferrerCode()
 ```
+
+> **주의사항** : 위 메소드의 정상 동작을 위해서는 위 2번의 `ReferrerReceiver`의 `onReceive()` 부분이 반드시 가이드대로 구현되어 있어야 합니다.
+
