@@ -295,3 +295,19 @@ findViewById(R.id.locker_menu).setOnClickListener(new View.OnClickListener() {
     android:padding="16dp"
     android:background="@drawable/bs_locker_icon_menu"/>
 ```
+
+### 광고:컨텐츠 비율 설정
+잠금화면 상하단 스크롤 시 화면에 나오는 광고와 컨텐츠의 비율을 조절할 수 있는 기능입니다. 단, 광고가 나올 순서에 노출 가능한 광고가 없을 경우 Backfill로 컨텐츠가 노출됩니다. 유저에게 UI를 오픈하여 직접 설정값을 선택하도록 할 수도 있습니다. 
+
+#### 1) 설정값 선택
+`BuzzScreen.getInstance().setSettings(BuzzScreen.Settings.PAGE_DISPLAY_RATIO, String page_display_ratio)`
+- `page_display_ratio` : 설정할 **광고:컨텐츠** 비율. 아래 값들 중 선택 가능
+    - `"1:1"`
+    - `"1:2"`
+    - `"1:3"`
+
+#### 2) 설정된 값 확인
+`BuzzScreen.getInstance().getSettings(BuzzScreen.Settings.PAGE_DISPLAY_RATIO)`
+- 세팅된 `String page_display_ratio` 값을 리턴
+- 디폴트 값은 해당 유닛의 설정 값을 따름
+    - 유닛의 설정 값의 디폴트는 `1:2`
