@@ -175,7 +175,11 @@ public class App extends Application {
 - `BuzzScreen.getInstance().deactivate()` : 버즈스크린을 비활성화합니다. 이 함수가 호출되면 더이상 잠금화면에서 버즈스크린이 나타나지 않습니다.
     - `BuzzScreen.getInstance().logout()` : 유저가 로그아웃할 경우 이 함수를 호출합니다. 이 함수는 deactivate() 를 호출하며, 버즈스크린에서 사용하는 유저 정보를 디바이스에서 삭제합니다.
 
-- `BuzzScreen.getInstance().setSettings(BuzzScreen.Settings.FINISH_IN_SEC, set_seconds)` (v1.9.2.3 이상) : 버즈스크린 액티비티가 화면에 뜬 뒤 `set_seconds` 동안 유저의 활동이 없을 경우 버즈스크린이 화면에서 사라집니다. `BuzzScreen.init` 이후에 메소드를 호출합니다.
+- `BuzzScreen.getInstance().setSettings(BuzzScreen.Settings.FINISH_IN_SEC, int set_seconds)`: 버즈스크린 액티비티가 화면에 뜬 뒤 일정 시간 동안 유저의 활동이 없을 경우 버즈스크린이 화면에서 사라집니다. (v1.9.2.3 이상)
+    - `set_seconds` : 유저의 활동이 없는 경우 버즈스크린이 화면에서 사라지게 될 시간 (초 단위)
+    - **주의** : `BuzzScreen.init` 이후에 호출해야 합니다.
+
+    **예시**
     - 미설정 시 : 60초 동안 유저 활동이 없을 경우 동작
     - `BuzzScreen.getInstance().setSettings(BuzzScreen.Settings.FINISH_IN_SEC, 30)` : 30초 동안 유저 활동이 없을 경우 동작
     - `BuzzScreen.getInstance().setSettings(BuzzScreen.Settings.FINISH_IN_SEC, 0)` : 해당 기능 동작하지 않음
