@@ -110,6 +110,26 @@ Dawin 네트워크의 동영상 광고의 정상적인 실행을 위한 코드�
 </manifest>
 ```
 
+#### `style.xml`의 설정을 확인합니다.
+Lockscreen Activity의 특정한 style 설정이 Android OS 8.0 버전에서 크래시가 발생할 수 있으므로 확인이 필요합니다.
+* 발생 조건: [Android API 26](https://android.googlesource.com/platform/frameworks/base/+/android-8.0.0_r36/core/java/android/app/Activity.java#986)의 설정으로 인해, 아래 조건 모두 충족 시 Crash 발생 
+    1. 앱의 `targetSdkVersion` 이 27 이상 
+    2. 유저의 디바이스의 OS 버전이 8.0 (API 26)
+    3. Lockscreen Activity에 적용된 style에 `windowTranslucent`, `windowIsFloating`,  `windowSwipeToDismiss` 중 1개 이상이 `true`로 설정되어 있을 경우
+* 해결 방안
+    * `styles.xml` 에서 `windowTranslucent`, `windowIsFloating`,  `windowSwipeToDismiss` 중 `true`로 세팅된 항목을 **제거 또는 `false`로 변경**
+```Xml
+<resources>
+...
+    <style name="YourLockScreenTheme" parent="@style/AppTheme">
+        <!-- Items below need to be removed or set to false on specific conditions-->
+        <item name="android:windowIsTranslucent">false</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowSwipeToDismiss">false</item>
+    </style>
+</resources>
+```
+
 ### 2. 메소드 호출
 버즈스크린을 안드로이드 앱에 연동하기 위해서는
     **1) 초기화 -> 2) 유저 정보 설정 -> 3) 잠금화면 제어 설정**
