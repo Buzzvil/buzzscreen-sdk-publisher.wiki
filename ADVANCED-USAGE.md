@@ -309,5 +309,4 @@ findViewById(R.id.locker_menu).setOnClickListener(new View.OnClickListener() {
 #### 2) 설정된 값 확인
 `BuzzScreen.getInstance().getSettings(BuzzScreen.Settings.PAGE_DISPLAY_RATIO)`
 - 세팅된 `String page_display_ratio` 값을 리턴
-- 디폴트 값은 해당 유닛의 설정 값을 따름
-    - 유닛의 설정 값의 디폴트는 `1:2`
+- 위 1번의 `setSettings()` 로 설정한 값이 없을 경우 `null` 리턴
