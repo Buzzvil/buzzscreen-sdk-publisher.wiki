@@ -241,6 +241,7 @@ dependencies {
 * `BuzzScreen.getInstance().isDeactivatedUntilReboot()` : 현재 버즈스크린이 재부팅 전까지 쉬는 상태인지 확인할 수 있습니다. 
 > 버즈스크린이 보여지는 조건 : `BuzzScreen.getInstance().isActivated() && !BuzzScreen.getInstance().isSnoozed() && !BuzzScreen.getInstance().isDeactivatedUntilReboot()`
 
+<br>
 
 ### 광고/컨텐츠 피드백
 유저가 잠금화면 상의 광고나 컨텐츠, 혹은 컨텐츠 채널에 대해 피드백을 할 수 있는 기능입니다. <br> 잠금화면 상에 노출된 소재 별 세부적인 기능 및 적용 방법은 아래와 같습니다.
@@ -296,6 +297,8 @@ findViewById(R.id.locker_menu).setOnClickListener(new View.OnClickListener() {
     android:background="@drawable/bs_locker_icon_menu"/>
 ```
 
+<br>
+
 ### 광고:컨텐츠 비율 설정
 잠금화면 상하단 스크롤 시 화면에 나오는 광고와 컨텐츠의 비율을 조절할 수 있는 기능입니다. 단, 광고가 나올 순서에 노출 가능한 광고가 없을 경우 Backfill로 컨텐츠가 노출됩니다. 유저에게 UI를 오픈하여 직접 설정값을 선택하도록 할 수도 있습니다. 
 
@@ -310,3 +313,20 @@ findViewById(R.id.locker_menu).setOnClickListener(new View.OnClickListener() {
 `BuzzScreen.getInstance().getSettings(BuzzScreen.Settings.PAGE_DISPLAY_RATIO)`
 - 세팅된 `String page_display_ratio` 값을 리턴
 - 위 1번의 `setSettings()` 로 설정한 값이 없을 경우 `null` 리턴
+
+<br>
+
+### 동영상 광고 자동재생 설정
+버즈스크린에 노출되는 동영상 광고의 자동재생 여부를 유저가 직접 선택할 수 있는 기능입니다. 유저가 선택한 설정값은 유닛의 자동재생 설정값에 우선합니다.
+
+#### 1) 설정값 선택
+- 인앱, 잠금화면 상 등에 자동재생 여부 설정 가능한 UI 구현
+- `BuzzScreen.getInstance().setAutoplayType(enum AutoplayType)` : 자동재생 설정값을 파라미터로 전달합니다. 선택 가능한 값은 아래와 같습니다.
+    - `BuzzScreen.AutoplayType.ENABLED` : 항상 자동재생
+    - `BuzzScreen.AutoplayType.ON_WIFI` : 와이파이에서만 자동재생
+    - `BuzzScreen.AutoplayType.DISABLED` : 자동재생하지 않음
+
+#### 2) 설정된 값 확인
+`BuzzScreen.getInstance().getAutoplayType()`
+- 세팅된 `AutoplayType` 값을 리턴
+- 위 1번의 `setAutoplayType()`로 설정한 값이 없을 경우 `null` 리턴
