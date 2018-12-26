@@ -99,14 +99,14 @@ compile ('com.buzzvil:buzzscreen:1.+') {
 <uses-sdk tools:overrideLibrary="
 com.buzzvil.buzzscreen.sdk,
 com.buzzvil.buzzscreen.sdk.mp,
-com.buzzvil.locker.mediation.appnext,
-com.buzzvil.locker.mediation.baidu,
+com.buzzvil.mediation.appnext,
+com.buzzvil.mediation.baidu,
 com.buzzvil.buzzscreen.sdk.migration,
 com.buzzvil.exoplayer2,
 com.buzzvil.buzzscreen.sdk.bridge" />
 // optional : 아래 두개의 library는 해당 Adnetwork 연동시에만 추가가 필요합니다.
-// com.buzzvil.locker.mediation.mopub
-// com.buzzvil.locker.mediation.mobvista
+// com.buzzvil.mediation.mopub
+// com.buzzvil.mediation.mobvista
 ```
 
 ### 디자인
