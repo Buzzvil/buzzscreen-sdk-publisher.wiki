@@ -36,20 +36,10 @@ dependencies {
 ```
 > `<unit_id>` 는 파트너십 매니저에게 문의 바랍니다.
 
-#### App의 minSDKversion이 14인 경우 아래 코드를 `AndroidManifest.xml` 에 추가합니다.
+#### App의 minSDKversion이 14인 경우
 **주의** : 
-버즈스크린 SDK는 minSDK 15를 적극 권장하고 있으나, 불가피한 경우 다음 코드를 참고하시어 앱의 AndroidManifest.xml에서 override를 진행하면 됩니다.
-```Xml
-<manifest>
-    <application>
-        ...
-        <meta-data
-            android:name="com.buzzvil.locker.mediation.mopub.ad_unit_id"
-            android:value="<unit_id>" />
-        ...
-    </application>
-</manifest>
-```
+버즈스크린 SDK는 minSDK 15를 적극 권장하고 있으나, 불가피한 경우 [FAQ 페이지](https://github.com/Buzzvil/buzzscreen-sdk-publisher/wiki/FAQ#minsdk%EB%A5%BC-14%EB%A1%9C-%EB%B3%80%EA%B2%BD%ED%95%A0-%EC%88%98-%EC%9E%88%EB%82%98%EC%9A%94)를 참고하시어 앱의 `AndroidManifest.xml`에서 mopub 라이브러리를 override하면 됩니다.
+
 
 <br>
 
