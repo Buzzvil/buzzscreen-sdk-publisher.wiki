@@ -73,3 +73,35 @@ dependencies {
     </application>
 </manifest>
 ```
+
+<br>
+
+## 3. Admob
+버즈스크린 SDK의 Admob mediation library를 연동하는 방법입니다. Admob SDK는 **버즈스크린 SDK 버젼 1.9.3.0 이상** 에서만 연동 가능합니다.
+
+### 모듈 내 `build.gradle`에 다음 코드를 추가합니다.
+```Gradle
+repositories {
+    maven { url "https://dl.bintray.com/buzzvil/maven/" }
+}
+
+...
+
+dependencies {
+    implementation "com.buzzvil.mediation:sdk-admob:17.1.1.0"
+}
+```
+
+### `AndroidManifest.xml` 에 다음 코드를 추가합니다.
+```Xml
+<manifest>
+    <application>
+        ...
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="<app_id>" />
+        ...
+    </application>
+</manifest>
+```
+> `<app_id>` 는 파트너십 매니저에게 문의 바랍니다.
