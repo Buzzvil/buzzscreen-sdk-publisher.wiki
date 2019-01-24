@@ -37,9 +37,12 @@ repositories {
 ...
 
 dependencies {
-    implementation 'com.buzzvil:buzzscreen:1.9.2.3'
-    implementation 'com.google.android.gms:play-services-ads:12.0.1'
-    implementation 'com.google.android.gms:play-services-location:12.0.1'
+    implementation 'com.buzzvil:buzzscreen:1.9.3.0'
+
+    implementation 'com.google.android.gms:play-services-base:15.0.1'
+    implementation 'com.google.android.gms:play-services-ads:15.0.1'
+    implementation 'com.google.android.gms:play-services-location:15.0.1'
+
 
     //optional: Mobvista 연동 퍼블리셔의 경우 아래의 코드 추가가 필요하다. 
     //implementation 'com.buzzvil.buzzscreen.ext:mediation-mobvista:8.11.2.0' //BuzzScreen SDK 1.8.5.1 버젼 사용인 경우
@@ -53,7 +56,7 @@ i) 퍼블리셔 앱도 `compileSdkVersion` 26 & `buildToolsVersion` 26.0.2 로 �
 ii) 퍼블리셔 앱에서 위 두 가지 업데이트가 불가하다면 buzzscreen 버전을 1.7.0 이하로 설정해주시기 바랍니다.<br>
 단, gradle 3.x.x. 이상 버전을 사용할 경우 `buildToolsVersion` 은 명시하지 않아도 됩니다.
 
-> `com.google.android.gms:play-services-ads:12.0.1` 와 `com.google.android.gms:play-services-location:12.0.1` 에서 사용하는 버전 12.0.1은 앱에서 사용하는 구글 플레이 서비스 버전과 동일하도록 수정바랍니다. 그렇지 않을 경우 컴파일시에 `com.android.dex.DexException` 등의 에러가 발생할 수 있습니다.
+> `com.google.android.gms:play-services-base`, `com.google.android.gms:play-services-ads` 와 `com.google.android.gms:play-services-location` 에서 사용하는 버전은 앱에서 사용하는 구글 플레이 서비스 버전과 동일하도록 수정바랍니다. 그렇지 않을 경우 컴파일 시에 `com.android.dex.DexException` 등의 에러가 발생할 수 있습니다.
 
 > support library version을 26 이상으로 올렸을 경우, 아래 사항 적용 필요<br>
 i) GCM(Google Cloud Messaging)쪽에서 불안정한 동작이 있으므로 play service version을 12 이상으로 올려야 합니다(최신 버전 15.0.1을 권장).<br>
@@ -80,7 +83,8 @@ ii) v7 appcompat library version을 26.0.2 이상으로 올려야 합니다.
             android:value="<plist>" />
 
 
-        <!--optional: Mobvista 연동 퍼블리셔의 경우 아래의 메타데이터 추가 필요 (BuzzScreen SDK 1.8.5.1 이상)-->
+        <!--optional: Mobvista 연동 퍼블리셔의 경우 아래의 메타데이터 추가 필요 (BuzzScreen SDK 1.8.5.1 이상)
+                      단, BuzzScreen SDK 1.9.3.0 이상 사용 시 아래 app_id 관련 코드는 불필요 -->
         <meta-data
             android:name="com.buzzvil.locker.mediation.mobvista.app_id"
             android:value="<app_id>" />
@@ -93,7 +97,7 @@ ii) v7 appcompat library version을 26.0.2 이상으로 올려야 합니다.
 </manifest>
 ```
 > * `<app_license>` 는 파트너십 매니저에게 문의 바랍니다.<br>
-> * Mobvista 연동 파트너의 경우 `<app_id>` 및 `<app_key>`를 추가해야합니다. 파트너십 매니저에게 문의 바랍니다.
+> * Mobvista 연동 파트너의 경우 `<app_key>`를 추가해야합니다. 파트너십 매니저에게 문의 바랍니다.
 
 
 ##### `BaseLockerActivity` 를 상속받는 액티비티 설정
