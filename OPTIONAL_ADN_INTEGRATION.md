@@ -91,6 +91,7 @@ dependencies {
     implementation "com.buzzvil.mediation:sdk-admob:17.1.1.0"
 }
 ```
+> **주의사항** : `com.google.android.gms:play-services-ads` 라이브러리가 최종적으로 17.1.1 버전으로 resolve 되도록 설정해주어야 합니다. 
 
 ### `AndroidManifest.xml` 에 다음 코드를 추가합니다.
 ```Xml
