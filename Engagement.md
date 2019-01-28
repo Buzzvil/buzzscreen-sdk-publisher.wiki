@@ -14,7 +14,7 @@ SDK에서 함수로 제공되는 튜토리얼 기능은 버튼 클릭 방식으�
 ```
 dependencies {
     ...
-    compile 'com.buzzvil:buzzscreen:1.8.9.1'
+    implementation 'com.buzzvil:buzzscreen:1.9.3.0'
     ...
 }
 ```
