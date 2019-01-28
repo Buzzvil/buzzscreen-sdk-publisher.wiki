@@ -2,7 +2,9 @@
 아래의 가이드는 버즈스크린 SDK 연동에 앞서 미리 승인을 받은 퍼블리셔에 한해 추가되는 Adnetwork 연동 가이드 입니다. 해당 Adnetwork을 추가하기 위해서는 꼭 버즈빌 BD팀과 협의가 필요하며, 승인되지 않은 퍼블리셔가 사용할 경우 연동상에 문제가 발생 할 수도 있습니다.
 
 ## 1. Mopub - KR
-버즈스크린 SDK의 Mopub mediation library를 연동하는 방법입니다. Mopub은 연동전 승인이 *반드시* 이루어져야하므로 담당 BD 매니저와 상의 후 적용되어야합니다. Mopub SDK는 **버즈스크린 SDK 버젼 1.7.0 이상** 에서만 연동 가능합니다.
+버즈스크린 SDK의 Mopub mediation library를 연동하는 방법입니다. 
+* Mopub은 연동전 승인이 *반드시* 이루어져야하므로 담당 BD 매니저와 상의 후 적용되어야합니다. 
+* Mopub SDK는 **버즈스크린 SDK 버젼 1.7.0 이상** 에서만 연동 가능합니다.
 
 ### 모듈 내의 `build.gradle` 에 다음 코드를 추가합니다.
 
@@ -23,6 +25,8 @@ dependencies {
 ```
 
 ### `AndroidManifest.xml` 에 다음 코드를 추가합니다.
+아래 코드 중 `android:value`의 `<unit_id>` 부분에 버즈빌 BD 매니저로부터 수령한 값을 삽입합니다. 
+> **주의사항** : `android:name` 부분의 코드는 수정하지 않습니다.
 ```Xml
 <manifest>
     <application>
@@ -34,7 +38,6 @@ dependencies {
     </application>
 </manifest>
 ```
-> `<unit_id>` 는 파트너십 매니저에게 문의 바랍니다.
 
 #### App의 minSDKversion이 14인 경우
 **주의** : 
@@ -44,7 +47,8 @@ dependencies {
 <br>
 
 ## 2. Adfit - KR
-버즈스크린 SDK의 Adfit mediation library를 연동하는 방법입니다. Adfit SDK는 **버즈스크린 SDK 버젼 1.9.2.3 이상** 에서만 연동 가능합니다.
+버즈스크린 SDK의 Adfit mediation library를 연동하는 방법입니다. 
+* Adfit SDK는 **버즈스크린 SDK 버젼 1.9.2.3 이상** 에서만 연동 가능합니다.
 
 ### 모듈 내 `build.gradle`에 다음 코드를 추가합니다.
 ```Gradle
@@ -77,7 +81,8 @@ dependencies {
 <br>
 
 ## 3. Admob
-버즈스크린 SDK의 Admob mediation library를 연동하는 방법입니다. Admob SDK는 **버즈스크린 SDK 버젼 1.9.3.0 이상** 에서만 연동 가능합니다.
+버즈스크린 SDK의 Admob mediation library를 연동하는 방법입니다. 
+* Admob SDK는 **버즈스크린 SDK 버젼 1.9.3.0 이상** 에서만 연동 가능합니다.
 
 ### 모듈 내 `build.gradle`에 다음 코드를 추가합니다.
 ```Gradle
@@ -94,6 +99,8 @@ dependencies {
 > **주의사항** : `com.google.android.gms:play-services-ads` 라이브러리가 최종적으로 17.1.1 버전으로 resolve 되도록 설정해주어야 합니다. 
 
 ### `AndroidManifest.xml` 에 다음 코드를 추가합니다.
+아래 코드 중 `android:value`의 `<app_id>` 부분에 버즈빌 BD 매니저로부터 수령한 값을 삽입합니다. 
+> **주의사항** : `android:name` 부분의 코드는 수정하지 않습니다.
 ```Xml
 <manifest>
     <application>
@@ -105,4 +112,3 @@ dependencies {
     </application>
 </manifest>
 ```
-> `<app_id>` 는 파트너십 매니저에게 문의 바랍니다.
