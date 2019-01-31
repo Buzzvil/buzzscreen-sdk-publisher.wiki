@@ -40,9 +40,11 @@ repositories {
 ...
 
 dependencies {
-    implementation 'com.buzzvil:buzzscreen:1.9.2.3'
-    implementation 'com.google.android.gms:play-services-ads:12.0.1'
-    implementation 'com.google.android.gms:play-services-location:12.0.1'
+    implementation 'com.buzzvil:buzzscreen:1.9.3.0'
+
+    implementation 'com.google.android.gms:play-services-base:15.0.1'
+    implementation 'com.google.android.gms:play-services-ads:15.0.1'
+    implementation 'com.google.android.gms:play-services-location:15.0.1'
 
 
     // Global publishers should also add the following line. This only works with Buzzscreen SDK version higher than 1.7.0
@@ -57,7 +59,7 @@ dependencies {
 > ii) If the two updates above are impossible for your app, please set buzzscreen version to 1.7.0 or lower.<br>
 > **Note** : With the gradle plugin version 3.x.x or higher, you do not need to specify `buildToolsVersion`.
 
-> Please change the version number (12.0.1) in `com.google.android.gms:play-services-ads:12.0.1` and `com.google.android.gms:play-services-location:12.0.1` to match the version number of Google Play Services in your app.
+> Please set the versions of `com.google.android.gms:play-services-base`, `com.google.android.gms:play-services-ads` and `com.google.android.gms:play-services-location` to match the version number of Google Play Services in your app.
 > Otherwise you might get compile errors such as `com.android.dex.DexException`. If you encounter any errors, please do not hesistate to contact your account manager.
 
 > If support library version 26 is used the following is necessary:<br>
