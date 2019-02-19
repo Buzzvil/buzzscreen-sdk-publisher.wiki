@@ -25,6 +25,7 @@ implementation 'com.buzzvil.buzzscreen.ext:referral:1.0.4'
 <br>
 
 ## Basic Usage
+ReferralHelper라는 클래스 안에 아래와 같은 함수들을 제공하고 있습니다.
 
 ### Step 1: 친구추천 이벤트 및 유저의 참여 상태 확인 
 추천인 코드를 입력하는 화면의 액티비티를 띄우기 전에 아래 메소드를 호출합니다.
