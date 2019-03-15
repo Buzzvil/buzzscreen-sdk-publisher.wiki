@@ -39,9 +39,9 @@ repositories {
 dependencies {
     implementation 'com.buzzvil:buzzscreen:1.9.5.6'
 
-    implementation 'com.google.android.gms:play-services-base:15.0.1'
+    implementation 'com.google.android.gms:play-services-base:16.0.1'
     implementation 'com.google.android.gms:play-services-ads:15.0.1'
-    implementation 'com.google.android.gms:play-services-location:15.0.1'
+    implementation 'com.google.android.gms:play-services-location:16.0.0'
 
 
     //optional: Mobvista 연동 퍼블리셔의 경우 아래의 코드 추가가 필요하다. 
