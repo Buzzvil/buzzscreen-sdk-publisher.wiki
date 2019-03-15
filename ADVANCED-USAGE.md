@@ -192,7 +192,7 @@ BuzzScreen.getInstance().setOnPointListener(new OnPointListener() {
 참고 샘플 : **sample/multiProcess**
 > 반드시 샘플을 확인하고 실제 자신의 코드에 적용바랍니다.
 
-버즈스크린을 동작시키는 서비스는 항상 실행 중인 상태를 유지하고 있습니다. 이 때문에 버즈스크린 서비스가 매체사 앱(버즈스크린을 연동하려는 앱)과 같은 프로세스 내에서 동작하는 경우, 프로세스 단위 메모리 관리가 같이 되고, 이 때문에 메모리 사용량이 높게 측정 될 수 있습니다. 이를 막기 위해서는 버즈스크린 서비스가 실행되는 프로세스를 분리해야 합니다.
+버즈스크린을 동작시키는 서비스는 항상 실행 중인 상태를 유지하고 있습니다. 이 때문에 버즈스크린 서비스가 매체사 앱(버즈스크린을 연동하려는 앱)과 같은 프로세스 내에서 동작하는 경우, 프로세스 단위 메모리 관리가 같이 되고, 이 때문에 메모리 사용량이 높게 측정 될 수 있습니다. 이를 막기 위해서는 버즈스크린 서비스가 실행되는 프로세스를 분리해야 합니다. 단, 잠금화면 기능을 별도의 프로세스로 분리하는 멀티 프로세스 기능은 앱의 기능 중 일부와 충돌을 발생시킬 수 있습니다. 특히, 앱에서 기존에 admob/appnext/altamob SDK를 사용 중이었다면, 잠금화면과 충돌이 발생할 수 있습니다. 이 경우 앱에서는 광고가 정상적으로 처리되지 않을 수 있으며, 해결이 어려운 사항은 버즈빌 기술지원 부서에 문의해주시기 바랍니다.
 
 ### 적용 방법
 `build.gradle`에서 `compile 'com.buzzvil:buzzscreen:1.+'` 대신 `compile 'com.buzzvil:buzzscreen-multi-process:1.+'` 를 추가합니다.
@@ -330,3 +330,34 @@ findViewById(R.id.locker_menu).setOnClickListener(new View.OnClickListener() {
 `BuzzScreen.getInstance().getAutoplayType()`
 - 세팅된 `AutoplayType` 값을 리턴
 - 위 1번의 `setAutoplayType()`로 설정한 값이 없을 경우 `null` 리턴
+
+### 3) 재생되고 있는 동영상의 현재 설정값 표시
+`onVideoAutoplay(AutoplayState autoplayState)`
+- 재생중인 동영상의 현재 설정값이 autoplayState 파라미터를 통해서 들어옴
+- autoplayState 값에 따라 이용자에게 메세지를 표시
+
+**사용 예시**
+
+잠금화면 UI에 해당 기능을 위한 버튼을 구현하고, 해당 버튼의 `onClickListener`에서 `showLockerContextMenu()` 를 호출합니다.
+- 샘플 코드
+```Java
+protected void onVideoAutoplay(AutoplayState autoplayState) {
+    int messageResourceId;
+    switch (autoplayState) {
+        case AutoPlay:
+            messageResourceId = R.string.autoplay_enabled_always;
+            break;
+        case AutoPlayOnWIFI:
+            messageResourceId = R.string.autoplay_enabled_on_wifi;
+            break;
+        case NotAllowed:
+            messageResourceId = R.string.autoplay_disabled;
+            break;
+        default:
+            return;
+    }
+    final Snackbar snackbar = Snackbar.make(findViewById(android.R.id.content), messageResourceId, Snackbar.LENGTH_SHORT);
+    ...
+    snackbar.show();
+}
+```

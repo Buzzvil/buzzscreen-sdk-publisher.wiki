@@ -40,7 +40,7 @@ repositories {
 ...
 
 dependencies {
-    implementation 'com.buzzvil:buzzscreen:1.9.3.0'
+    implementation 'com.buzzvil:buzzscreen:1.9.5.6'
 
     implementation 'com.google.android.gms:play-services-base:15.0.1'
     implementation 'com.google.android.gms:play-services-ads:15.0.1'
@@ -77,6 +77,7 @@ dependencies {
     <application>
         ...
         <!-- Configuration for BuzzScreen-->
+        <!-- app_license meta-data is unnecessary for BuzzScreen SDK version 1.9.5.6 or higher -->
         <meta-data
             android:name="app_license"
             android:value="<app_license>" />
@@ -89,7 +90,7 @@ dependencies {
 </manifest>
 ```
 
-> Please ask your account manager for `<app_license>`.
+> Please ask your account manager for `<app_license>`. But, app_license meta-data is unnecessary for BuzzScreen SDK version 1.9.5.6 or higher
 
 ### 2. Call Methods
 

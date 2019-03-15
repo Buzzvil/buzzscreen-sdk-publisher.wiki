@@ -70,38 +70,60 @@ The layout must include **Clock, Slider**.
 |slider:sl_margin_bottom|Distance from the bottom of the screen to both slider views|
 |slider:sl_left_icon|Slider icon in left center|
 |slider:sl_left_sub_icon|Slider icon in the edge of left slider|
-|slider:sl_left_background|Background of left slider|
 |slider:sl_left_text_color|Text color of left slider|
-|slider:sl_right_*|same with sl_left_* only left/right are changed|
-|slider:sl_side_text_size|Size of the text on both sides of the slider|
-|slider:sl_center_icon|Slider icon located at the left of the center text|
-|slider:sl_center_text_size|Size of the text on center|
-|slider:sl_center_view_margin_bottom|Distance from bottom of screen to slider center view|
+|slider:sl_left_text_size|Size of left slider|
+|slider:sl_right_sub_icon|Slider icon in the edge of right slider|
+|slider:sl_right_background|Background of right slider|
+|slider:sl_right_text_color|Text color of right slider|
+|slider:sl_right_text_size|Size of right slider|
 
 ### cf. Slider Default Style (Used in SimpleLockerSlidingActivity)
 ```xml
 <style name="SliderDefaultStyle">
-  <!--General-->
-  <item name="sl_margin_bottom">12dp</item>
-  <!--Left-->
-  <item name="sl_left_icon">@drawable/ic_unlock</item>
-  <item name="sl_left_sub_icon">@drawable/ic_arrow_right</item>
-  <item name="sl_left_background">@drawable/bg_unlock</item>
-  <item name="sl_left_text_color">@android:color/black</item>
-  <!--Right-->
-  <item name="sl_right_icon">@drawable/ic_landing</item>
-  <item name="sl_right_sub_icon">@drawable/ic_arrow_left</item>
-  <item name="sl_right_background">@drawable/bg_landing</item>
-  <item name="sl_right_text_color">@android:color/black</item>
-  <!--Both Side-->
-  <item name="sl_side_text_size">14dp</item>
-  <!--Center-->
-  <item name="sl_center_icon">@drawable/ic_arrow_left_white</item>
-  <item name="sl_center_text_size">16sp</item>
-  <item name="sl_center_view_margin_bottom">28dp</item>
+<!--General-->
+<item name="sl_margin_bottom">20dp</item>
+<!--Left-->
+<item name="sl_left_icon">@drawable/ic_unlock</item>
+<item name="sl_left_sub_icon">@drawable/ic_arrow_right</item>
+<item name="sl_left_text_color">@android:color/white</item>
+<item name="sl_left_text_size">12sp</item>
+<!--Right-->
+<item name="sl_right_sub_icon">@drawable/ic_arrow_left</item>
+<item name="sl_right_background">@drawable/bg_landing</item>
+<item name="sl_right_text_color">@android:color/black</item>
+<item name="sl_right_text_size">16sp</item>
 </style>
 ```
+### getCallToAction()
+The text of the right slider can change depending on a campaign type. You can get the text by calling this function. If there are no texts returned, please use bs_default_cta as a default value or other text you want.
 
+### updateCallToAction(String callToAction) 
+This function enables to merge current point of the right slider and the text returned from getCallToAction() into one string.
+
+```Java
+protected void onCurrentCampaignUpdated(Campaign campaign) {
+// UI updates when point amount changes on left/right slider
+int landingPoints = campaign.getLandingPoints();
+int unlockPoints = campaign.getUnlockPoints();
+
+if (landingPoints > 0) {
+slider.setRightText(String.format("+%d", landingPoints));
+} else {
+slider.setRightText("");
+}
+
+if (unlockPoints > 0) {
+slider.setLeftText(String.format("+%d", unlockPoints));
+} else {
+slider.setLeftText("");
+}
+String callToAction = campaign.getCallToAction();
+if (TextUtils.isEmpty(callToAction)) {
+callToAction = getResources().getString(R.string.bs_default_cta);
+}
+slider.updateCallToAction(callToAction);
+}
+```
 ## Activity Class 
 
 In order to integrate full-screen slider to the lockscreen, the following steps are necessary.

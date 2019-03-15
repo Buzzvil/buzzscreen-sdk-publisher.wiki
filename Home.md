@@ -37,7 +37,7 @@ repositories {
 ...
 
 dependencies {
-    implementation 'com.buzzvil:buzzscreen:1.9.3.0'
+    implementation 'com.buzzvil:buzzscreen:1.9.5.6'
 
     implementation 'com.google.android.gms:play-services-base:15.0.1'
     implementation 'com.google.android.gms:play-services-ads:15.0.1'
@@ -73,6 +73,7 @@ ii) v7 appcompat library version을 26.0.2 이상으로 올려야 합니다.
     <application>
         ...
         <!-- Configuration for BuzzScreen-->
+        <!-- BuzzScreen SDK 1.9.5.6 이상 사용 시 아래 app_license 관련 코드는 불필요 -->
         <meta-data
             android:name="app_license"
             android:value="<app_license>" />
@@ -96,7 +97,7 @@ ii) v7 appcompat library version을 26.0.2 이상으로 올려야 합니다.
     </application>
 </manifest>
 ```
-> * `<app_license>` 는 파트너십 매니저에게 문의 바랍니다.<br>
+> * `<app_license>` 는 파트너십 매니저에게 문의 바랍니다. 단, BuzzScreen SDK 1.9.5.6 이상 사용 시에는 불필요합니다.<br>
 > * Mobvista 연동 파트너의 경우 `<app_key>`를 추가해야합니다. 파트너십 매니저에게 문의 바랍니다.
 
 
@@ -170,13 +171,13 @@ public class App extends Application {
 - `BuzzScreen.getInstance().getUserProfile()` 을 통해 UserProfile 객체를 얻을 수 있습니다.
 
 ##### UserProfile 클래스 내의 메소드 목록
-- `setUserId(String userId)` : 유저 아이디 설정(**필수 항목**)
+- `setUserId(String userId)` : 유저 아이디 설정
 - `setBirthYear(int birthYear)` : 유저의 출생 년도를 4자리의 숫자로 입력하여 나이를 설정합니다.
 - `setGender(String gender)` : 성별을 설정한다. 다음과 같은 미리 정의된 String을 통해 형식에 맞춰 성별을 적용해야 합니다.
     - `UserProfile.USER_GENDER_MALE` : 남성인 경우
     - `UserProfile.USER_GENDER_FEMALE` : 여성인 경우
-> **주의** : 타게팅 정보를 설정하지 않는 경우 타게팅이 설정된 광고가 보이지 않으므로 유저가 볼 수 있는 전체 광고의 수량이 줄어들게 됩니다. 자세한 내용은 [커스텀 타게팅](CUSTOM_TARGETING)을 참고하세요.
-- `setRegion(String region)` : [지역 형식](REGION-FORMAT)에 맞게 지역을 설정합니다.
+> **주의** : UserProfile에서 지역정보(Region)를 제외한 다른 모든 필드는 필수 항목입니다.
+- `setRegion(String region)` : [지역 형식](REGION-FORMAT)에 맞게 지역을 설정합니다.(**선택 항목**)
 
 > BuzzScreen.getInstance().activate() 호출 전에 반드시 유저 정보를 설정해야 합니다.
 

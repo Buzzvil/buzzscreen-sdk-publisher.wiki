@@ -41,24 +41,18 @@ public class App extends Application {
 ### Customizable attributes in Slider
 ```xml
 <declare-styleable name="Slider_v2">
-  <!--General-->
-  <attr name="sl_margin_bottom" format="dimension"/>
-  <!--Left-->
-  <attr name="sl_left_icon" format="reference"/>
-  <attr name="sl_left_sub_icon" format="reference"/>
-  <attr name="sl_left_background" format="reference"/>
-  <attr name="sl_left_text_color" format="color|reference"/>
-  <!--Right-->
-  <attr name="sl_right_icon" format="reference"/>
-  <attr name="sl_right_sub_icon" format="reference"/>
-  <attr name="sl_right_background" format="reference"/>
-  <attr name="sl_right_text_color" format="color|reference"/>
-  <!--Both Side-->
-  <attr name="sl_side_text_size" format="dimension"/>
-  <!--Center-->
-  <attr name="sl_center_icon" format="reference"/>
-  <attr name="sl_center_text_size" format="dimension"/>
-  <attr name="sl_center_view_margin_bottom" format="dimension"/>
+<!--General-->
+<attr name="sl_margin_bottom" format="dimension"/>
+<!--Left-->
+<attr name="sl_left_icon"/>
+<attr name="sl_left_sub_icon" format="reference"/>
+<attr name="sl_left_text_color" format="color|reference"/>
+<attr name="sl_left_text_size" format="dimension"/>
+<!--Right-->
+<attr name="sl_right_sub_icon" format="reference"/>
+<attr name="sl_right_background" format="reference"/>
+<attr name="sl_right_text_color" format="color|reference"/>
+<attr name="sl_right_text_size" format="dimension"/>
 </declare-styleable>
 ```
 
@@ -69,38 +63,60 @@ public class App extends Application {
 |slider:sl_margin_bottom|슬라이더 양쪽 뷰의 화면 하단으로부터의 거리|
 |slider:sl_left_icon|슬라이더 왼쪽 가운데 아이콘|
 |slider:sl_left_sub_icon|슬라이더 왼쪽 가장자리 아이콘|
-|slider:sl_left_background|슬라이더 왼쪽 배경|
 |slider:sl_left_text_color|슬라이더 왼쪽 텍스트 색상|
-|slider:sl_right_*|sl_left_* 과 왼쪽/오른쪽만 바뀌고 동일|
-|slider:sl_side_text_size|슬라이더 양쪽 텍스트의 크기|
-|slider:sl_center_icon|슬라이더 중앙 텍스트 좌측에 위치한 아이콘|
-|slider:sl_center_text_size|슬라이더 중앙 텍스트의 크기|
-|slider:sl_center_view_margin_bottom|슬라이더 중앙 뷰의 화면 하단으로부터의 거리|
+|slider:sl_left_text_size|슬라이더 왼쪽 텍스트의 크기|
+|slider:sl_right_sub_icon|슬라이더 오른쪽 가장자리 아이콘|
+|slider:sl_right_background|슬라이더 오른쪽 배경|
+|slider:sl_right_text_color|슬라이더 오른쪽 텍스트 색상|
+|slider:sl_right_text_size|슬라이더 오른쪽 텍스트의 크기|
 
 ### cf. Slider Default Style (Used in SimpleLockerSlidingActivity)
 ```xml
 <style name="SliderDefaultStyle">
-  <!--General-->
-  <item name="sl_margin_bottom">12dp</item>
-  <!--Left-->
-  <item name="sl_left_icon">@drawable/ic_unlock</item>
-  <item name="sl_left_sub_icon">@drawable/ic_arrow_right</item>
-  <item name="sl_left_background">@drawable/bg_unlock</item>
-  <item name="sl_left_text_color">@android:color/black</item>
-  <!--Right-->
-  <item name="sl_right_icon">@drawable/ic_landing</item>
-  <item name="sl_right_sub_icon">@drawable/ic_arrow_left</item>
-  <item name="sl_right_background">@drawable/bg_landing</item>
-  <item name="sl_right_text_color">@android:color/black</item>
-  <!--Both Side-->
-  <item name="sl_side_text_size">14dp</item>
-  <!--Center-->
-  <item name="sl_center_icon">@drawable/ic_arrow_left_white</item>
-  <item name="sl_center_text_size">16sp</item>
-  <item name="sl_center_view_margin_bottom">28dp</item>
+<!--General-->
+<item name="sl_margin_bottom">20dp</item>
+<!--Left-->
+<item name="sl_left_icon">@drawable/ic_unlock</item>
+<item name="sl_left_sub_icon">@drawable/ic_arrow_right</item>
+<item name="sl_left_text_color">@android:color/white</item>
+<item name="sl_left_text_size">12sp</item>
+<!--Right-->
+<item name="sl_right_sub_icon">@drawable/ic_arrow_left</item>
+<item name="sl_right_background">@drawable/bg_landing</item>
+<item name="sl_right_text_color">@android:color/black</item>
+<item name="sl_right_text_size">16sp</item>
 </style>
 ```
+### getCallToAction()
+오른쪽 슬라이더의 텍스트는 캠페인 타입에 따라 바뀔 수 있습니다. getCallToAction() 호출을 통해서 캠페인에 들어갈 텍스트를 구해옵니다. 만약 받아온 텍스트가 없다면 기본값인 bs_default_cta를 사용하거나 기관이 원하는 문구를 넣도록 합니다.
 
+### updateCallToAction(String callToAction) 
+이 함수는 오른쪽 슬라이더의 포인트 값과 getCallToAction() 호출을 통해서 받아온 텍스트를 결합 시킵니다.
+
+```Java
+protected void onCurrentCampaignUpdated(Campaign campaign) {
+// 좌우 포인트가 변경되었을 때 UI 업데이트
+int landingPoints = campaign.getLandingPoints();
+int unlockPoints = campaign.getUnlockPoints();
+
+if (landingPoints > 0) {
+slider.setRightText(String.format("+%d", landingPoints));
+} else {
+slider.setRightText("");
+}
+
+if (unlockPoints > 0) {
+slider.setLeftText(String.format("+%d", unlockPoints));
+} else {
+slider.setLeftText("");
+}
+String callToAction = campaign.getCallToAction();
+if (TextUtils.isEmpty(callToAction)) {
+callToAction = getResources().getString(R.string.bs_default_cta);
+}
+slider.updateCallToAction(callToAction);
+}
+```
 ## 액티비티 클래스
 
 전체 화면 슬라이더를 잠금화면에 연동하기 위해서는 다음과 같은 작업이 필요합니다.

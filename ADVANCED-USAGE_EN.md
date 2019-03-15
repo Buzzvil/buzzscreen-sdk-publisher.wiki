@@ -225,7 +225,7 @@ Sample files are located in **sample/multiProcess**.
 
 > Please refer to the sample before applying to your app.
 
-The BuzzScreen SDK is continuously running Android's service component in the foreground. Thus, in case the BuzzScreen service is running in the same process with your app, your app might experience insufficient memories in some cases. To prevent this, you can separate the Buzzscreen process from the main process.
+The BuzzScreen SDK is continuously running Android's service component in the foreground. Thus, in case the BuzzScreen service is running in the same process with your app, your app might experience insufficient memories in some cases. To prevent this, you can separate the Buzzscreen process from the main process. But, using the multiprocess can cause conflict in your app. Especially, if you are using admob/appnext/altamob SDK for additional monetization, there is a high possibility of the conflicts in multi-process. If you have difficulty in solving these conflicts, please contact Buzzvil's technical support.
 
 ### How To Apply
 
