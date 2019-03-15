@@ -7,7 +7,7 @@
 ### 1) 아케이드 선언
 `Arcade arcade = new Arcade(getApplicationContext(), BuzzScreen.getInstance().getAppKey(), LocalHelper.ARCADE_BANNER_UNIT_ID, LocalHelper.ARCADE_EXIT_AD_UNIT_ID);`
 
-- getAppKey(): 아케이드에서 파트너사 식별을 위한 버즈스크린 유닛아이디
+- getAppKey(): 버즈스크린 서버에 설정된 파트너사 식별을 위한 버즈스크린 유닛아이디입니다.
 - ARCADE_BANNER_UNIT_ID: 게임 리스트 페이지에서 하단 배너 형태의 네이티브 광고에 사용할 유닛 아이디. BD 매니저에게 요청하여 이 키 값을 수령합니다.
 - ARCADE_EXIT_AD_UNIT_ID: 게임 리스트 페이지에서 back button 클릭시 뜨는 네이티브 광고에 사용할 유닛 아이디. BD 매니저에게 요청하여 이 키 값을 수령합니다.
 
