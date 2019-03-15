@@ -42,9 +42,9 @@ repositories {
 dependencies {
     implementation 'com.buzzvil:buzzscreen:1.9.5.6'
 
-    implementation 'com.google.android.gms:play-services-base:15.0.1'
+    implementation 'com.google.android.gms:play-services-base:16.0.1'
     implementation 'com.google.android.gms:play-services-ads:15.0.1'
-    implementation 'com.google.android.gms:play-services-location:15.0.1'
+    implementation 'com.google.android.gms:play-services-location:16.0.0'
 
 
     // Global publishers should also add the following line. This only works with Buzzscreen SDK version higher than 1.7.0
@@ -60,7 +60,7 @@ dependencies {
 > **Note** : With the gradle plugin version 3.x.x or higher, you do not need to specify `buildToolsVersion`.
 
 > Please set the versions of `com.google.android.gms:play-services-base`, `com.google.android.gms:play-services-ads` and `com.google.android.gms:play-services-location` to match the version number of Google Play Services in your app.
-> Otherwise you might get compile errors such as `com.android.dex.DexException`. If you encounter any errors, please do not hesistate to contact your account manager.
+> Otherwise you might get compile errors such as `com.android.dex.DexException`. If you encounter any errors, please do not hesitate to contact your account manager.
 
 > If support library version 26 is used the following is necessary:<br>
 >
@@ -95,7 +95,7 @@ dependencies {
 ### 2. Call Methods
 
 In order to integrate BuzzScreen into Android apps, please follow the 3 steps below:
-​	**1) Initialization -> 2) Set User Profile -> 3) Turn on/off the Lock Screen**
+	**1) Initialization -> 2) Set User Profile -> 3) Turn on/off the Lock Screen**
 
 #### 1) Initialization : call init() and launch()
 
