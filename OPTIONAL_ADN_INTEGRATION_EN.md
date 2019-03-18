@@ -21,7 +21,7 @@ repositories {
 
 dependencies {
     //implementation 'com.buzzvil.buzzscreen.ext:mediation-mopub:5.00.0.1'//For BuzzScreen SDK version 1.8.5.1 or below
-    implementation 'com.buzzvil.mediation:sdk-mopub:5.3.0.0' //For BuzzScreen SDK version 1.8.9.0 or higher
+    implementation 'com.buzzvil.mediation:sdk-mopub:5.5.0.0' //For BuzzScreen SDK version 1.8.9.0 or higher
 }
 
 ```
