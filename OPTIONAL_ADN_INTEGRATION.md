@@ -19,7 +19,7 @@ repositories {
 
 dependencies {
     //implementation 'com.buzzvil.buzzscreen.ext:mediation-mopub:5.00.0.1'//BuzzScreen SDK 1.8.5.1 버젼 사용인 경우
-    implementation 'com.buzzvil.mediation:sdk-mopub:5.3.0.0' //BuzzScren SDK 1.8.9.0 이상 버젼 사용인 경우
+    implementation 'com.buzzvil.mediation:sdk-mopub:5.5.0.0' //BuzzScren SDK 1.8.9.0 이상 버젼 사용인 경우
 }
 
 ```
@@ -59,7 +59,7 @@ repositories {
 ...
 
 dependencies {
-    implementation "com.buzzvil.mediation:sdk-adfit:3.0.4.0"
+    implementation "com.buzzvil.mediation:sdk-adfit:3.0.6.1"
 }
 ```
 
