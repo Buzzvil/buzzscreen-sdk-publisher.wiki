@@ -46,6 +46,10 @@ dependencies {
     implementation 'com.google.android.gms:play-services-ads:15.0.1'
     implementation 'com.google.android.gms:play-services-location:16.0.0'
 
+    //optional: please add codes below for Mobvista integration 
+    //implementation 'com.buzzvil.buzzscreen.ext:mediation-mobvista:8.11.2.0' //BuzzScreen SDK 1.8.5.1 version
+    //implementation 'com.buzzvil.mediation:sdk-mobvista:8.11.2.0' // Between BuzzScreen SDK 1.8.9.0 and the version below 1.9.0.7
+    //implementation 'com.buzzvil.mediation:sdk-mobvista:9.0.2.0' //BuzzScren SDK 1.9.0.7 and above
 
     // Global publishers should also add the following line. This only works with Buzzscreen SDK version higher than 1.7.0
     //implementation 'com.buzzvil.buzzscreen.ext:mediation-outbrain:2.5.3.1' // BuzzScreen SDK 1.8.5.1 and below
@@ -86,12 +90,22 @@ dependencies {
         <meta-data
             android:name="com.buzzvil.locker.mediation.baidu.plist"
             android:value="<plist>" />
+
+        <!--optional: for Mobvista integration, codes below need to be added (BuzzScreen SDK 1.8.5.1 and above)
+                      But, if you use BuzzScreen SDK 1.9.3.0 and above, codes related to 'app_id' is not necessary -->
+        <meta-data
+            android:name="com.buzzvil.locker.mediation.mobvista.app_id"
+            android:value="<app_id>" />
+
+        <meta-data
+            android:name="com.buzzvil.locker.mediation.mobvista.app_key"
+            android:value="<app_key>" />
     </application>
 </manifest>
 ```
 
 > Please ask your account manager for `<app_license>`. But, app_license meta-data is unnecessary for BuzzScreen SDK version 1.9.5.6 or higher
-
+> * For partners integrating Mobvista, `<app_key>` needs to be added. Please contact BD managers to get the app key.
 ### 2. Call Methods
 
 In order to integrate BuzzScreen into Android apps, please follow the 3 steps below:
