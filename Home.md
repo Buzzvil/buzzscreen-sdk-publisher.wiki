@@ -37,7 +37,7 @@ repositories {
 ...
 
 dependencies {
-    implementation 'com.buzzvil:buzzscreen:1.9.5.7'
+    implementation 'com.buzzvil:buzzscreen:1.9.5.8'
 
     implementation 'com.google.android.gms:play-services-base:16.0.1'
     implementation 'com.google.android.gms:play-services-ads:15.0.1'
