@@ -68,7 +68,10 @@ Interactive guide에 쓰이는 색을 resource 파일에 추가하여 사용할 
 - `bs_migration_guide2_description`
 - `bs_migration_guide3_description`
 - `bs_migration_guide4_description` 
-- `bs_migration_guide5_description`
+- `bs_migration_guide5_description`: 웰컴 리워드를 운영하지 않을 때 쓰입니다.
+- `bs_migration_guide5_description_reward`: 웰컴 리워드를 운영할 때 쓰입니다. 
+웰컴 리워드 지급액이 들어가게 되는 "__reward__"가 포함되어야 합니다. ex. "이제 앱을 설치하고\n웰컴 포인트 __reward__원 가져가세요!"
+두 description은 모두 필수적으로 필요하며, 만일 웰컴 리워드를 운영함에도 튜토리얼 상에 노출되길 원하지 않는 경우에는 두 description을 동일하게 설정하면 됩니다.
 
 ## 3. 추가 변경 사항
 새 버젼의 BuzzScreen SDK를 적용하여 M앱의 잠금화면을 다시 activate하는 경우, 아래의 사항을 추가적으로 변경해주어야 합니다.
