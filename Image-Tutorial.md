@@ -1,5 +1,4 @@
 # Image Tutorial
-Users can learn how to use BuzzScreen easily by going over this image tutorial.
 This tutorial gives users the knowledge of BuzzScreen's basic use such as swipe left, swipe right and swipe up.
 
 ## 0. Basic User Flow
