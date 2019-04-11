@@ -12,4 +12,5 @@
   * [Custom Targeting](CUSTOM_TARGETING_EN)
   * [Lockscreen Service Notification](LOCKSCREEN-SERVICE-NOTIFICATION_EN)
   * [General Data Protection Regulation (GDPR)](GDPR)
+  * [Image Tutorial](image_tutorial)
   * [FAQ](FAQ_EN)
