@@ -2,7 +2,7 @@
 This tutorial gives users the knowledge of BuzzScreen's basic use such as swipe left, swipe right and swipe up.
 
 ## 0. Basic User Flow
-![튜토리얼 레이아웃 예시 이미지](tutorial_eng.png)
+![튜토리얼 레이아웃 예시 이미지](tutorial_eng_2.png)
 
 This image tutorial progresses step by step every time when a user clicks a button. Publishers can add custom tutorial images and button. If you don't have custom tutorial images and buttons, please include the default tutorial images and buttons in Sample App to your app.
 
