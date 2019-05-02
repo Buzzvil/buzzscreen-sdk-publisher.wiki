@@ -6,7 +6,7 @@
  
 ### 2. HTTP Request method
 
-* **POST**
+* **POST** - application/x-www-form-urlencoded
  
 ### 3. HTTP Request URL
 
@@ -129,5 +129,4 @@ HTTP Request parameter를 암호화 하고 싶은 경우 사용하는 파라미�
 ```
 sgfHOC5Z66tLmlokmQEaXY39u+64gMWhLnxQAZ9ivYsTvF1isjVfaRx2BNhOADwPR6KB55/7F7iXBm5FKU8mHmHnlR3wSomVAlcjtx77KluoYoXi/jRCvaFLGIo7vcK1GVHxS557u/XTo53/AzdPZpk/aXkvFZvWPgS+GWj1TWle0mBJ0xOgfmb8LwMfi4rvfayTph3bZeryLuphorBzMoIhf+kQLyjfIyouWVoCh6UICeRBgzTS9SlgdUA6M1PVlCsQch0zKVeTJZEFEn8478QbpEEhgHDhXkzdo8tXgkw=
 ```
-
 
