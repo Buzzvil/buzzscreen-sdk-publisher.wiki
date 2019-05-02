@@ -8,7 +8,7 @@
 
 ### 2. HTTP Request method
 
-- **POST** (form-data)
+- **POST - application/x-www-form-urlencoded**
 
 ### 3. HTTP Request URL
 
