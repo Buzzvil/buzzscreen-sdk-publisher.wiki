@@ -370,7 +370,7 @@ protected void onVideoAutoplay(AutoplayState autoplayState) {
     - `MainActivity`: 안내 메시지가 보일 메인 액티비티
     - `view`: 해당 액티비티의 view
 
-> 액티비티의 테마가 AppCompat 테마일 경우, Snackbar 가 나오고 다른 테마일 경우, Dialog가 나오게 됩니다.
+> 액티비티의 테마가 AppCompat 테마일 경우, Snackbar 가 나오고 다른 테마일 경우, Dialog가 나오게 되며 두번째 파라미터인 view는 사용되지 않습니다.
 
 **사용 예시**
 - 샘플 코드
