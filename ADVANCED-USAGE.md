@@ -366,11 +366,11 @@ protected void onVideoAutoplay(AutoplayState autoplayState) {
 
 #### 안내 메세지 보여주는 옵션 설정
 - 아래 함수를 Mainactivity의 onCreate()에서 호출을 합니다.
-- `showBatteryGuideIfNeeded(Activity MainActivity, View view)`: 안내 메시지가 보여질 액티비티와 뷰를 파라미터로 전달합니다.
-    - `MainActivity`: 안내 메시지가 뜰 메인 액티비티
+- `showBatteryGuideIfNeeded(Activity MainActivity, View view)`: 안내 메시지가 보일 액티비티와 뷰를 파라미터로 전달합니다.
+    - `MainActivity`: 안내 메시지가 보일 메인 액티비티
     - `view`: 해당 액티비티의 view
-- **주의**
-액티비티의 테마가 AppCompat 테마일 경우, Snackbar 가 나오고 다른 테마일 경우 Dialog가 나오게 됩니다.
+
+> 액티비티의 테마가 AppCompat 테마일 경우, Snackbar 가 나오고 다른 테마일 경우 Dialog가 나오게 됩니다.
 
 **사용 예시**
 - 샘플 코드
