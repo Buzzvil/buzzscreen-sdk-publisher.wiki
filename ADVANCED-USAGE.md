@@ -368,7 +368,7 @@ protected void onVideoAutoplay(AutoplayState autoplayState) {
 - 아래 함수를 Mainactivity의 onCreate()에서 호출을 합니다.
 - `showBatteryGuideIfNeeded(Activity mainActivity, View view)`: 안내 메시지가 보일 액티비티와 뷰를 파라미터로 전달합니다.
     - `mainActivity`: 안내 메시지가 보일 메인 액티비티
-    - `view`: 해당 액티비티의 view
+    - `view`: Content view
 
 > 액티비티의 테마가 AppCompat 테마일 경우 Snackbar가 나오고, 다른 테마일 경우 Dialog가 나오게 되며 두 번째 파라미터인 view는 사용되지 않습니다.
 
