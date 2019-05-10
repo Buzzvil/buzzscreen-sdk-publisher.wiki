@@ -344,9 +344,9 @@ findViewById(R.id.locker_menu).setOnClickListener(new View.OnClickListener() {
 ```
 
 ### Disabling Battery Optimization
-With Android 9, the lockscreen app functionality may be limited due to the battery optimization. Our battery optimization alert feature can guide users to opt out the application from battery optimiation.
+With Android 9, the lockscreen app functionality may be limited due to the battery optimization. Our battery optimization alert feature can guide users to opt out the application from battery optimization.
 
-#### Applying battery optimization aleart feature
+#### Applying battery optimization alert feature
 - Call the method shown below in the `onCreate()` of your main activity
 - `showBatteryGuideIfNeeded(Activity mainActivity, View view)`: Sets the activity and view for the alert message
     - `mainActivity`: Activity that will be showing the alert message
