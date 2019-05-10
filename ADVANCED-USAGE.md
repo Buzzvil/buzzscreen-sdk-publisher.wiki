@@ -361,17 +361,26 @@ protected void onVideoAutoplay(AutoplayState autoplayState) {
     snackbar.show();
 }
 ```
-### 배터리 최적화 옵션 off
-안드로이드 P 정책에 따라, 기기가 배터리 최적화 대상으로 설정되면 버즈스크린 앱의 동작이 제한되어 잠금화면이 뜨지 않을 수 있습니다. 스낵바를 띄워서 유저가 배터리 최적화 대상에서 직접 버즈스크린 앱을 제외시키도록 유도할 수 있습니다.
+### 배터리 최적화 옵션 끄기
+안드로이드 P 정책에 따라, 기기가 배터리 최적화 대상으로 설정되면 버즈스크린 앱의 동작이 제한되어 잠금 화면이 뜨지 않을 수 있습니다. 안내 메시지를 띄워서 유저가 직접 배터리 최적화 대상에서 버즈스크린 앱을 제외하도록 유도할 수 있습니다.
 
-#### 스낵바 보여주는 옵션 설정
+#### 안내 메세지 보여주는 옵션 설정
 - 아래 함수를 Mainactivity의 onCreate()에서 호출을 합니다.
-- `showBatteryGuideIfNeeded(Activity MainActivity , View view)` : 스낵바가 보여질 액티비티와 뷰를 파라미터로 전달합니다.
-    - `MainActivity` : 스낵바가 뜰 메인 액티비티
-    - `view` : 스낵바의 holder가 될 parent view
+- `showBatteryGuideIfNeeded(Activity MainActivity, View view)`: 안내 메시지가 보여질 액티비티와 뷰를 파라미터로 전달합니다.
+    - `MainActivity`: 안내 메시지가 뜰 메인 액티비티
+    - `view`: 해당 액티비티의 view
+- **주의**
+액티비티의 테마가 AppCompat 테마일 경우, Snackbar 가 나오고 다른 테마일 경우 Dialog가 나오게 됩니다.
 
 **사용 예시**
 - 샘플 코드
 ```Java
-BuzzScreen.getInstance().showBatteryGuideIfNeeded(MainActivity.this, findViewById(android.R.id.content));
+public class MainActivity extends Activity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+    ...
+    BuzzScreen.getInstance().showBatteryGuideIfNeeded(this, findViewById(android.R.id.content));
+    ...
+    }
+}
 ```
