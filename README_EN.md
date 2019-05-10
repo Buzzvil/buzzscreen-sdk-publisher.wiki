@@ -206,3 +206,27 @@ public class App extends Application {
   - Separating the lock screen process from main process for efficient memory usage.
 - To enable customized targeting features, please refer to ["BuzzScreen Custom Targeting"](CUSTOM_TARGETING_EN).
 - To customize lockscreen service notification, please refer to [Locksceen Service Notification Guideline](LOCKSCREEN-SERVICE-NOTIFICATION_EN).
+
+### Disabling Battery Optimization
+With Android 9, the lockscreen app functionality may be limited due to the battery optimization. Our battery optimization alert feature can guide users to opt out the application from battery optimiation.
+
+#### Applying battery optimization aleart feature
+- Call the method shown below in the `onCreate()` of your main activity
+- `showBatteryGuideIfNeeded(Activity mainActivity, View view)`: Sets the activity and view for the alert message
+    - `mainActivity`: Activity that will be showing the alert message
+    - `view`: Content view
+
+> A Snackbar will be shown if the activity's theme is AppCompat. Otherwise, a dialog will appear and the view parameter will not be used. 
+
+**Sample code**
+
+```Java
+public class MainActivity extends Activity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+    ...
+    BuzzScreen.getInstance().showBatteryGuideIfNeeded(this, findViewById(android.R.id.content));
+    ...
+    }
+}
+```
