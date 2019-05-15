@@ -52,7 +52,7 @@ dependencies {
 ```
 > 권장 버전)
 compileSdkVersion = 28
-targetSdkVersion = 26.1.0 이상 28.0.0 권장
+supportLibraryVersion = 26.1.0 이상 28.0.0 권장
 
 >Mediation ADN 권장 버전(자세한 사항은 ["ADN 연동 가이드"](OPTIONAL_ADN_INTEGRATION)을 참고하세요.)
 * com.buzzvil.mediation:sdk-adfit:3.0.6.1
