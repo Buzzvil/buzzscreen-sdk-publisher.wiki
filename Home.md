@@ -37,7 +37,7 @@ repositories {
 ...
 
 dependencies {
-    implementation 'com.buzzvil:buzzscreen:1.9.8.0'
+    implementation 'com.buzzvil:buzzscreen:1.9.8.1'
 
     implementation 'com.google.android.gms:play-services-base:16.0.1'
     implementation 'com.google.android.gms:play-services-ads:15.0.1'
@@ -50,17 +50,18 @@ dependencies {
     implementation 'com.buzzvil.mediation:sdk-mobvista:9.0.2.0' //BuzzScren SDK 1.9.0.7 이상 버젼 사용인 경우
 }
 ```
-> 구글플레이에서 2018년 8월 이후 `targetSdkVersion` 을 26으로 강제하는 [정책](https://android-developers.googleblog.com/2017/12/improving-app-security-and-performance.html)을 발표하였습니다. (신규앱: 2018년 8월 적용, 기존 앱 업데이트: 동년 11월 적용) <br>
-이에 대응하기 위해 buzzscreen sdk 1.7.1 이상에서 `compileSdkVersion` 26 & `buildToolsVersion` 26.0.2 로 설정하였으니,<br><br>
-i) 퍼블리셔 앱도 `compileSdkVersion` 26 & `buildToolsVersion` 26.0.2 로 업데이트해야 buzzscreen 버전 1.7.1 이상을 사용하실 수 있으며 <br>
-ii) 퍼블리셔 앱에서 위 두 가지 업데이트가 불가하다면 buzzscreen 버전을 1.7.0 이하로 설정해주시기 바랍니다.<br>
-단, gradle 3.x.x. 이상 버전을 사용할 경우 `buildToolsVersion` 은 명시하지 않아도 됩니다.
+> 권장 버전)
+compileSdkVersion = 28
+targetSdkVersion = 26.1.0 이상 28.0.0 권장
 
-> `com.google.android.gms:play-services-base`, `com.google.android.gms:play-services-ads` 와 `com.google.android.gms:play-services-location` 에서 사용하는 버전은 앱에서 사용하는 구글 플레이 서비스 버전과 동일하도록 수정바랍니다. 그렇지 않을 경우 컴파일 시에 `com.android.dex.DexException` 등의 에러가 발생할 수 있습니다.
+>Mediation ADN 권장 버전
+* com.buzzvil.mediation:sdk-adfit:3.0.6.1
+* com.buzzvil.mediation:sdk-admob:17.1.1.0
+* com.buzzvil.mediation:sdk-mobvista:9.0.2.0
+* com.buzzvil.mediation:sdk-mopub:5.5.0.0
+* com.buzzvil.mediation:sdk-mytarget:5.1.2.1
+* com.buzzvil.mediation:sdk-outbrain:2.5.3.1
 
-> support library version을 26 이상으로 올렸을 경우, 아래 사항 적용 필요<br>
-i) GCM(Google Cloud Messaging)쪽에서 불안정한 동작이 있으므로 play service version을 12 이상으로 올려야 합니다(최신 버전 15.0.1을 권장).<br>
-ii) v7 appcompat library version을 26.0.2 이상으로 올려야 합니다.
 
 > **주의사항** : Mobvista Mediation 8.11.2.0 버전에 관하여 <br> 퍼블리셔 앱 내부에 FAN library 를 연동하고 있다면 4.28.0 또는 그보다 낮은 버전이어야 합니다. 안정성을 위해 버즈스크린 SDK 1.9.0.7 이상 & Mobvista Mediation 9.0.2.0 버전을 연동하는 것을 권장합니다.
 
