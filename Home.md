@@ -61,7 +61,7 @@ targetSdkVersion = 26.1.0 이상 28.0.0 권장
 * com.buzzvil.mediation:sdk-mopub:5.5.0.0
 * com.buzzvil.mediation:sdk-mytarget:5.1.2.1
 * com.buzzvil.mediation:sdk-outbrain:2.5.3.1
-ADN SDK 연동에 대한 자세한 사항은 ["ADN 연동 가이드"](OPTIONAL_ADN_INTEGRATION)을 참고하세요.
+<br>ADN SDK 연동에 대한 자세한 사항은 ["ADN 연동 가이드"](OPTIONAL_ADN_INTEGRATION)을 참고하세요.
 
 > **주의사항** : Mobvista Mediation 8.11.2.0 버전에 관하여 <br> 퍼블리셔 앱 내부에 FAN library 를 연동하고 있다면 4.28.0 또는 그보다 낮은 버전이어야 합니다. 안정성을 위해 버즈스크린 SDK 1.9.0.7 이상 & Mobvista Mediation 9.0.2.0 버전을 연동하는 것을 권장합니다.
 
