@@ -58,7 +58,7 @@ Launcher starts the lockscreen and redirects to the MainActivity of publisher's 
 	```
 
 
-	
+
 
 ## 2. When the app uses its own launcher activity different from MainActivity
 
