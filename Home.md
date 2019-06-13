@@ -121,7 +121,7 @@ Lockscreen Activity의 특정한 style 설정이 Android OS 8.0 버전에서 크
     2. 유저의 디바이스의 OS 버전이 8.0 (API 26)
     3. Lockscreen Activity에 적용된 style에 `windowTranslucent`, `windowIsFloating`,  `windowSwipeToDismiss` 중 1개 이상이 `true`로 설정되어 있을 경우
 * 해결 방안
-    * `styles.xml` 에서 `windowTranslucent`, `windowIsFloating`,  `windowSwipeToDismiss` 중 `true`로 세팅된 항목을 **제거 또는 `false`로 변경**
+    * `styles.xml` 에서 `windowIsTranslucent `, `windowIsFloating`,  `windowSwipeToDismiss` 중 `true`로 세팅된 항목을 **제거 또는 `false`로 변경**
 ```Xml
 <resources>
 ...
