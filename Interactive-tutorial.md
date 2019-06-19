@@ -6,7 +6,7 @@ Interactive tutorial은 유저들이 자연스럽게 L app 잠금화면을 경�
 Interactive guide의 진행 방식은, 움직이는 손 이미지를 따라 스와이프 하거나 클릭하면서 진행되는 방식과,  ‘다음’을 눌러서 진행하는 방식으로 나눠집니다.
 
 ## 1. 적용 방법
-아래의 메소드는 BuzzScreen SDK 버젼 1.9.5.7 이상부터 사용할 수 있습니다. build.gradle에 BuzzScreen dependency의 버젼을 명시하여 사용하는 경우, 1.9.5.7 이상 버전으로 변경해야합니다.
+아래의 메소드는 BuzzScreen SDK 버젼 1.9.9.1 이상부터 사용할 수 있습니다. build.gradle에 BuzzScreen dependency의 버젼을 명시하여 사용하는 경우, 1.9.9.1 이상 버전으로 변경해야합니다.
 
 ## 2. 추가되는 메소드
 잠금화면 Interactive tutorial를 쉽게 적용할 수 있도록 아래의 메소드를 추가적으로 제공합니다. 이 메소드는  `BuzzScreen.getInstance().activate()`  전에 호출해야하며, 호출 된 경우에는 잠금화면을 최초로 activate할때 Configuration에 따른 Guide를 노출합니다.
