@@ -114,7 +114,7 @@ Dawin 네트워크의 동영상 광고의 정상적인 실행을 위한 코드�
 </manifest>
 ```
 
-#### `style.xml`의 설정을 확인합니다.
+#### `styles.xml`의 설정을 확인합니다.
 Lockscreen Activity의 특정한 style 설정이 Android OS 8.0 버전에서 크래시가 발생할 수 있으므로 확인이 필요합니다.
 * 발생 조건: [Android API 26](https://android.googlesource.com/platform/frameworks/base/+/android-8.0.0_r36/core/java/android/app/Activity.java#986)의 설정으로 인해, 아래 조건 모두 충족 시 Crash 발생 
     1. 앱의 `targetSdkVersion` 이 27 이상 
