@@ -17,7 +17,7 @@ Interactive guide의 진행 방식은, 움직이는 손 이미지를 따라 스�
     - Type: InteractiveGuideConfig.Type.Migration으로 설정해야 합니다.
     - LandingUrl: Interactive guide의 맨 마지막 단계에서 L app을 다운로드 할 수 있는 링크를 여기서 설정합니다. L app의 playstore 링크를 넣으면 됩니다.
     - LandingImageUrl: 맨 마지막 단계에서 L app으로 다운로드 하는 팝업이 보여지는데 이 때 보여줄 creative의 url을 설정합니다.
-    - LandingImageResourceId: LandingImageUrl과 같은 곳에 보여줄 이미지를 url이 아닌 resource로 설정할 수 있습니다. LandingImageUrl과 LandingImageResourceId 둘다 설정되어 있다면 LandingImageUrl이 우선순위를 갖습니다.
+    - LandingImageResourceId: LandingImageUrl과 같은 곳에 보여줄 이미지를 url이 아닌 resource로 설정할 수 있습니다. (예: R.id.campagin_image 등) LandingImageUrl과 LandingImageResourceId 둘다 설정되어 있다면 LandingImageUrl이 우선순위를 갖습니다.
     - DurationInHour: Interactive guide가 최대 몇시간 동안 보여질 지 설정합니다. 기본은 step 5의 팝업이 노출된 후부터 24시간으로 설정되어 있으며 0으로 설정할 경우 계속 노출되게 됩니다.
 
 **사용 예시**
@@ -34,16 +34,6 @@ public class MainActivity extends Activity {
     BuzzScreen.getInstance().setInteractiveGuide(interactiveGuideConfig);
     ...
 } 
-```
-Interactive Guide의 자연스러운 플로우를 사용하기 위해서 Buzzscreen에 새롭게 추가된 card view landing을 사용하기를 권장합니다. 이 메소드는 `BuzzScreen.getInstance().activate()` 전에 호출해야 합니다.
-
-**사용 예시**
-```Java
-public class MainActivity extends Activity {
-    ...
-    BuzzScreen.getInstance().setCardViewEnable(true);
-    ...
-}
 ```
 ### Customize
 퍼블리셔는 아래의 메소드를 사용하여 튜토리얼 이미지 및 버튼의 리소스를 설정 할 수 있으며, 별도의 튜토리얼 이미지나 버튼 디자인을 제작하지 않는 경우 Sample App에 구현되어있는 튜토리얼 이미지와 버튼의 리소스를 M앱내 리소스에 포함시켜 사용합니다.
