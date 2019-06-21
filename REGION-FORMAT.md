@@ -1,7 +1,3 @@
-# 지역 형식
-지역 타게팅된 캠페인을 할당받기 위해서는 UserProfile.setRegion(String region)을 통해 유저의 지역 정보를 입력해야 합니다. setRegion에 전달되는 region은 다음의 형식을 따라야 합니다.
+연동문서가 새로운 페이지로 이전되었습니다.
 
-## 한국
-- 형식 : **시/도 + 공백 + 시/군/구**
-- [사용가능한 시/도 및 시/군/구 정보](https://docs.google.com/spreadsheets/d/1YlacZes23iaDjf-VMc5ZwtNL_-AwZ4dcpMeVrnxpkNA/edit#gid=0)
-- ex : "서울특별시 관악구", "제주특별자치도 제주시"
+[버즈빌 개발 가이드 문서](https://buzzvil.atlassian.net/wiki/spaces/BDG/pages/384860182/BuzzScreen+SDK#2)-%EC%9C%A0%EC%A0%80-%EC%A0%95%EB%B3%B4-%EC%84%A4%EC%A0%95)를 확인해주세요.
